@@ -1,0 +1,15 @@
+even 2 d 2 would require odd 23/3
+even 4 d 4 would require odd 71/3
+even 6 d 2 would require odd 27/7
+even 8 d 8 would require odd 179/15
+even 10 d 2 would require odd 31/11
+even 12 d 4 would require odd 87/19
+even 14 d 2 would require odd 7/3
+even 16 d 16 would require odd 443/87
+even 18 d 2 would require odd 39/19
+even 20 d 4 would require odd 103/35
+even 22 d 2 would require odd 43/23
+even 24 d 8 would require odd 243/79
+even 26 d 2 would require odd 47/27
+even 28 d 4 would require odd 7/3
+120513 rows decoded through order 50000. PASS

@@ -1,0 +1,38 @@
+order cap 1000000 {'pairs': 109852, 'CD': 73697, 'settings': 10656413, 'collisions': 1217450, 'DD': 36155, 'divisible by 5 but not 8': 29732}
+primitive collisions 36
+least tested q 5980 ('C', 92) ('D', 1, 65) M 8464 raw 8464 reduced power 5980
+least tested q 6820 ('C', 44) ('D', 1, 31) M 1936 raw 1936 reduced power 6820
+least tested q 125860 ('D', 1, 217) ('D', 29, 7) M 94192 raw 94192 reduced power 125860
+least tested q 206980 ('D', 1, 262) ('D', 79, 2) M 137302 raw 137302 reduced power 206980
+least tested q 363860 ('D', 1, 1610) ('D', 113, 14) M 5184214 raw 5184214 reduced power 363860
+least tested q 507860 ('D', 1, 379) ('D', 67, 5) M 287296 raw 287296 reduced power 507860
+least tested q 881980 ('D', 1, 211) ('D', 11, 19) M 89056 raw 89056 reduced power 881980
+least tested q 1574060 ('C', 1492) ('D', 1, 1055) M 2226064 raw 2226064 reduced power 1574060
+least tested q 2039180 ('D', 11, 65) ('D', 23, 31) M 1024144 raw 1024144 reduced power 2039180
+least tested q 3375020 ('D', 1, 1058) ('D', 319, 2) M 2238742 raw 2238742 reduced power 3375020
+least tested q 4648300 ('D', 1, 1081) ('D', 43, 25) M 2337136 raw 2337136 reduced power 4648300
+least tested q 5419260 ('D', 1, 5355) ('D', 253, 21) M 57352064 raw 57352064 reduced power 5419260
+least tested q 34504580 ('C', 3124) ('D', 1, 2209) M 9759376 raw 9759376 reduced power 34504580
+least tested q 68992420 ('D', 1, 24605) ('D', 701, 35) M 1210812064 raw 1210812064 reduced power 68992420
+least tested q 97240180 ('D', 1, 2209) ('D', 71, 31) M 9759376 raw 9759376 reduced power 97240180
+least tested q 113022140 ('D', 1, 6503) ('D', 869, 7) M 84578032 raw 84578032 reduced power 113022140
+least tested q 133679260 ('D', 1, 6149) ('D', 1087, 5) M 75620416 raw 75620416 reduced power 133679260
+least tested q 370023500 ('D', 1, 67375) ('D', 1373, 49) M 9078781264 raw 9078781264 reduced power 370023500
+least tested q 428441580 ('D', 1, 42462) ('D', 1009, 42) M 3606042902 raw 3606042902 reduced power 428441580
+least tested q 470643940 ('D', 23, 1055) ('D', 373, 65) M 1177587856 raw 1177587856 reduced power 470643940
+least tested q 536754460 ('D', 11, 1055) ('D', 373, 31) M 269353744 raw 269353744 reduced power 536754460
+least tested q 1099168420 ('D', 1, 196210) ('D', 2801, 70) M 76996728214 raw 76996728214 reduced power 1099168420
+least tested q 5588424540 ('D', 1, 29559) ('D', 3151, 9) M 1747468976 raw 1747468976 reduced power 5588424540
+least tested q 6492652740 ('D', 1, 143073) ('D', 2269, 63) M 40939766672 raw 40939766672 reduced power 6492652740
+least tested q 8731121620 ('D', 1, 21107) ('D', 1591, 13) M 891010912 raw 891010912 reduced power 8731121620
+least tested q 9082319380 ('C', 50684) ('D', 1, 35839) M 2568867856 raw 2568867856 reduced power 9082319380
+least tested q 9827549380 ('D', 1, 49579) ('D', 583, 85) M 4916154496 raw 4916154496 reduced power 9827549380
+least tested q 10316869420 ('D', 23, 2209) ('D', 781, 65) M 5162709904 raw 5162709904 reduced power 10316869420
+least tested q 23639984060 ('D', 1, 183526) ('D', 12881, 14) M 67363585366 raw 67363585366 reduced power 23639984060
+least tested q 32786045980 ('D', 1, 104278) ('D', 31441, 2) M 21747802582 raw 21747802582 reduced power 32786045980
+least tested q 34928081980 ('D', 79, 1058) ('D', 319, 262) M 13971988822 raw 13971988822 reduced power 34928081980
+least tested q 38261120420 ('D', 1, 43949) ('D', 2291, 19) M 3863029216 raw 3863029216 reduced power 38261120420
+least tested q 39818255420 ('C', 106124) ('D', 1, 75041) M 11262303376 raw 11262303376 reduced power 39818255420
+least tested q 101493755860 ('D', 1, 194873) ('D', 26041, 7) M 75950972272 raw 75950972272 reduced power 101493755860
+least tested q 101606903860 ('D', 29, 6503) ('D', 869, 217) M 71130124912 raw 71130124912 reduced power 101606903860
+least tested q 169692325220 ('D', 1, 208885) ('D', 18463, 11) M 87265886464 raw 87265886464 reduced power 169692325220

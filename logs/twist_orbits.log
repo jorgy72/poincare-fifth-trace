@@ -1,0 +1,19 @@
+('C', 8) order 8 commuting pairs 64 period 8 traces 0..5 [64, 8, 16, 8, 32, 8]
+('C', 16) order 16 commuting pairs 256 period 16 traces 0..5 [256, 16, 32, 16, 64, 16]
+('C', 44) order 44 commuting pairs 1936 period 44 traces 0..5 [1936, 44, 88, 44, 176, 44]
+('C', 92) order 92 commuting pairs 8464 period 92 traces 0..5 [8464, 92, 184, 92, 368, 92]
+('D', 1, 3) order 12 commuting pairs 72 period 12 traces 0..5 [32, 6, 12, 12, 20, 6]
+('D', 1, 5) order 20 commuting pairs 160 period 20 traces 0..5 [64, 8, 16, 8, 24, 28]
+('D', 1, 6) order 24 commuting pairs 216 period 12 traces 0..5 [86, 12, 18, 24, 38, 12]
+('D', 1, 31) order 124 commuting pairs 4216 period 124 traces 0..5 [1936, 34, 68, 34, 76, 34]
+('D', 1, 65) order 260 commuting pairs 17680 period 260 traces 0..5 [8464, 68, 136, 68, 144, 328]
+('D', 2, 5) order 40 commuting pairs 640 period 40 traces 0..5 [256, 16, 32, 16, 64, 56]
+('T', 3) order 72 commuting pairs 1512 period 36 traces 0..5 [378, 24, 42, 72, 54, 24]
+('T', 1) order 24 commuting pairs 168 period 12 traces 0..5 [42, 8, 14, 20, 18, 8]
+('O', 1) order 48 commuting pairs 384 period 24 traces 0..5 [56, 10, 16, 16, 28, 10]
+('I', 1) order 120 commuting pairs 1080 period 60 traces 0..5 [74, 10, 18, 16, 22, 30]
+same M, tau_11 256 16 distinct fifth traces 56 16
+same M, tau_40 64 64 distinct fifth traces 28 8
+same M, tau_5980 8464 8464 distinct fifth traces 328 92
+same M, tau_6820 1936 1936 distinct fifth traces 34 44
+Full orbits, triple counts, all traces over a complete period PASS

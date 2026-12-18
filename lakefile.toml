@@ -1,0 +1,12 @@
+name = "fifthtrace"
+defaultTargets = ["FifthTrace"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "FifthTrace"
+srcDir = "lean"
+roots = ["TwistRatios", "TwistDecoder", "TwistFirst"]

@@ -1,0 +1,10 @@
+Direct search through group order 20000, 2190 equal-M pairs, 1750 powers {5980: (('C', 92), ('D', 1, 65)), 6820: (('C', 44), ('D', 1, 31))}
+251578 rows through order 100000, 4000 nontrivial first-trace fibers, distinct (M,order)
+Equality table and every list including 1 of length at most 4 through power 45 PASS
+Late raw separation examples through prime 1009 PASS
+Pell example n, p, q, M 65 92 5980 8464
+Pell example n, p, q, M 2209 3124 34504580 9759376
+Pell example n, p, q, M 75041 106124 39818255420 11262303376
+First 128 Pell witnesses PASS
+General decision agrees with the shortcut witnesses through power 160 PASS
+Prime-restricted theorem cross-check 570 powers through 1000 PASS

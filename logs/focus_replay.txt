@@ -1,0 +1,39 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+PASS TwistRatios 4 b409c6106f1e316fadb18fc479ff84b1989dba9f34b37eee07a0ff2baa86b7aa
+PASS TwistDecoder 10 aa62aa933fbd3bc142e4cf6ff58adefd4b5c5196cb73ff1279571a24a69deca5
+PASS TwistFirst 7 cea56fff69029b118ac0571ed06cc54a138d1f6121e67ca1f954832c64cdff5e
+Sphere.Twist.adim Classical.choice,Quot.sound,propext
+Sphere.Twist.away Classical.choice,Quot.sound,propext
+Sphere.Twist.bounded Classical.choice,Quot.sound,propext
+Sphere.Twist.compare_pair Classical.choice,Quot.sound,propext
+Sphere.Twist.d1 Classical.choice,Quot.sound,propext
+Sphere.Twist.decoded Classical.choice,Quot.sound,propext
+Sphere.Twist.dihedral Classical.choice,Quot.sound,propext
+Sphere.Twist.dihedralScore Classical.choice,Quot.sound,propext
+Sphere.Twist.dvd_list Quot.sound,propext
+Sphere.Twist.fifth_trace Classical.choice,Quot.sound,propext
+Sphere.Twist.finish Classical.choice,Quot.sound,propext
+Sphere.Twist.finiteCertificate propext
+Sphere.Twist.first_fibers Classical.choice,Quot.sound,propext
+Sphere.Twist.first_shapes Classical.choice,Quot.sound,propext
+Sphere.Twist.inject Classical.choice,Quot.sound,propext
+Sphere.Twist.inputs Classical.choice,Quot.sound,propext
+Sphere.Twist.one_bit Classical.choice,Quot.sound,propext
+Sphere.Twist.scaled1 Classical.choice,Quot.sound,propext
+Sphere.Twist.scales Classical.choice,Quot.sound,propext
+Sphere.Twist.separate Classical.choice,Quot.sound,propext
+Sphere.Twist.sharp_five propext
+PASS 3 modules 21 public theorems. Axioms used: ['Classical.choice', 'Quot.sound', 'propext']
+Relative kernel replay against combined external imports
+TwistRatios   19 safe, 19 cumulative
+TwistDecoder   125 safe, 144 cumulative
+TwistFirst   43 safe, 187 cumulative
+3 modules. 187 distinct new safe declarations, including 129 theorems.
+Skipped 138 implementation artifacts and 0 already present declarations.
+Module replay succeeded.
+
+Independent relative checker. Imports are trusted for each module.
+Lean4Lean PASS TwistRatios
+Lean4Lean PASS TwistDecoder
+Lean4Lean PASS TwistFirst
+Independent relative replay passed 3 modules.

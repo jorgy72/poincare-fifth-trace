@@ -1,0 +1,58 @@
+\documentclass[12pt]{article}
+\newcommand{\papertitle}{The fifth trace and the Poincare sphere | Review brief}
+\newcommand{\shorttitle}{Independent review \quad / \quad Spherical three-manifolds}
+\input{format}
+\linespread{1.11}
+\begin{document}
+\color{ink}
+\widehead{THE FIFTH TRACE AND THE POINCAR\'E SPHERE}{How many twists tell two spaces apart?}
+Two groups of orders 16 and 40 give exactly the same answers to the
+first four tests. On the fifth, one gives 16 and the other 56. The question
+is whether two distinct group types with the same state count can agree for longer.
+
+\block{The test.}
+Take the finite deck group $G$ of a closed round spherical three-manifold.
+Count its ordered commuting pairs $(x,y)$, identifying pairs related by
+simultaneous conjugation. Call the resulting number of states $M$. A twist
+sends $[x,y]$ to $[x,xy]$. Write $\tau_q$ for the number of states back in
+their starting position after $q$ twists.
+
+\begin{center}
+\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Deck group & $M$ & $\tau_1$ & $\tau_2$ & $\tau_3$ & $\tau_4$ &
+\textcolor{accent}{\boldmath$\tau_5$}\\
+\midrule
+Cyclic, order 16 & 256 & 16 & 32 & 16 & 64 & \textcolor{accent}{\textbf{16}}\\
+Linked dihedral, order 40 & 256 & 16 & 32 & 16 & 64 & \textcolor{accent}{\textbf{56}}\\
+\midrule
+Binary icosahedral, order 120 & 74 & 10 & 18 & 16 & 22 & \textcolor{accent}{\textbf{30}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captionline{The last row is the Poincar\'e homology sphere. Ten fixed points and four cycles of length five account for $10+4\cdot5=30$ returns. Its known count of 74 states already identifies it within this class. Five is the proposed sharp cutoff across all rows.}
+
+\notice{\textbf{Claim for review.} With the round scale fixed and orientation
+reversal allowed, $(M,\tau_5)$ determines the isometry class for a
+noncyclic deck group. In the cyclic case it determines only the group
+order. Even the full twist spectrum loses the lens-space slope.}
+
+\block{Where a counterexample could enter.}
+Look for two noncyclic spaces with the same row and parameters on page 4 but different isometry classes. Alternatively, find a free action whose direct count disagrees with formula (3) on pages 5--6.
+The linked dihedral and tetrahedral cases deserve particular scrutiny.
+
+\block{What was checked.}
+Lean verifies the arithmetic that recovers the row from the two formulas.
+The geometric classification and the derivation of those formulas still
+need expert review. The counts come from a finite group action.
+No method to read them from ordinary curl or Laplace data is assumed.
+
+\block{A request for readers.}
+Is this sharp cutoff already implicit in work on finite group doubles?
+References, counterexamples and independent derivations are welcome.
+Open \emph{The fifth trace and the Poincar\'e sphere}, pages 1--9,
+or reproduce the table with \texttt{python3 -B check.py}.
+
+\orn{Draft for review. ChatGPT and Codex assisted with the mathematics, proofs, checks and writing.}
+\end{document}
