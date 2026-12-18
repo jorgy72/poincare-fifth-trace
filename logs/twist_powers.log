@@ -1,0 +1,4 @@
+additional obstruction 5980 (('D', 1, 65), ('C', 92))
+additional obstruction 6820 (('D', 1, 31), ('C', 44))
+range 1.. 10000 good 1748 {'mixed': 2035904, 'quadratics': 28735127, 'roots': 1265850}
+exceptions to 5|q and 40 does not divide q: [5980, 6820]

@@ -1,0 +1,38 @@
+diff --git a/Lean4Lean/TypeChecker.lean b/Lean4Lean/TypeChecker.lean
+index dbcec70..846c845 100644
+--- a/Lean4Lean/TypeChecker.lean
++++ b/Lean4Lean/TypeChecker.lean
+@@ -440,7 +440,7 @@ def whnf' (e : Expr) : RecM Expr := do
+     if let some t ← reduceNat t then return t
+     let some t := unfoldDefinition env t | return t
+     loop t fuel
+-  let r ← loop e 1000
++  let r ← loop e 5000000
+   modify fun s => { s with whnfCache := s.whnfCache.insert e r }
+   return r
+ 
+@@ -609,7 +609,7 @@ def isDefEqOffset (t s : Expr) : RecM LBool := do
+   | some t', some s' => toLBoolM <| isDefEqCore t' s'
+   | _, _ => return .undef
+ 
+-def lazyDeltaReduction (tn sn : Expr) : RecM ReductionStatus := loop tn sn 1000 where
++def lazyDeltaReduction (tn sn : Expr) : RecM ReductionStatus := loop tn sn 5000000 where
+   loop tn sn
+   | 0 => throw .deterministicTimeout
+   | fuel+1 => do
+@@ -708,7 +708,7 @@ def Methods.withFuel : Nat → Methods
+       whnf := fun e => whnf' e (withFuel n)
+       inferType := fun e i => inferType' e i (withFuel n) }
+ 
+-def RecM.run (x : RecM α) : M α := x (Methods.withFuel 1000)
++def RecM.run (x : RecM α) : M α := x (Methods.withFuel 5000000)
+ 
+ def check (e : Expr) (lps : List Name) : M Expr :=
+   withReader ({ · with lparams := lps }) (inferType e (inferOnly := false)).run
+@@ -746,5 +746,5 @@ def etaExpand (e : Expr) : M Expr :=
+         let args := args.push arg
+         loop2 fvars args fuel <| ← whnf <| body.instantiate1 arg
+     | _, it => return (← getLCtx).mkLambda fvars (mkAppN it args)
+-    loop2 fvars #[] 1000 itType
++    loop2 fvars #[] 5000000 itType
+   loop #[] e

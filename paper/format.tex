@@ -1,0 +1,101 @@
+% Shared layout for the 18 December manuscripts.
+\usepackage[letterpaper,top=.92in,bottom=.92in,left=1in,right=1in,headheight=25pt,headsep=15pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,xcolor,fancyhdr,titlesec,needspace,lastpage}
+\usepackage[scaled=.93]{helvet}
+\definecolor{ink}{HTML}{12283F}
+\definecolor{accent}{HTML}{006869}
+\definecolor{quiet}{HTML}{465C69}
+\definecolor{pale}{HTML}{E9F4F2}
+\usepackage[unicode,colorlinks,linkcolor=accent,urlcolor=accent,citecolor=accent,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={\papertitle},pdfauthor={Michael Jorgensen research project, AI-assisted research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{accent}\MakeUppercase{\shorttitle}}
+\fancyhead[R]{\sffamily\footnotesize\color{quiet}18 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{quiet}Michael Jorgensen research project \quad / \quad AI-assisted research draft}
+\fancyfoot[R]{\sffamily\footnotesize\color{ink}\thepage\ \ / \ \pageref*{LastPage}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\color{accent}\thesection}{.6em}{}
+\titleformat{\subsection}{\color{ink}\sffamily\bfseries\large}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+\newtheoremstyle{calm}{5pt}{4pt}{\itshape}{}{\sffamily\bfseries\color{accent}}{.}{.45em}{}
+\theoremstyle{calm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\block}[1]{\par\needspace{3\baselineskip}{\sffamily\bfseries\color{accent}#1}\enspace}
+\newcommand{\headline}[1]{\noindent{\sffamily\bfseries\fontsize{23}{26}\selectfont\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\notice}[1]{\par\smallskip{\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}}\par\smallskip}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv\!:\!#1}}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\co}{\mathcal C}
+\newcommand{\GA}{\Gamma}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\mrank}{\operatorname{mult}}
+\newcommand{\pr}{\mathrm{pr}}
+\newcommand{\mcode}[1]{\texttt{\small #1}}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{rust}{HTML}{A44526}
+\definecolor{gold}{HTML}{DFA955}
+\definecolor{palerust}{HTML}{FAF0EC}
+\newcommand{\widehead}[2]{\textsf{\footnotesize\bfseries\color{accent}#1}\par
+\vspace{3pt}\headline{#2}}
+\newcommand{\captionline}[1]{\par{\footnotesize\sffamily\color{quiet}#1\par}\medskip}
+\newcommand{\signature}[1]{\par\smallskip{\small\color{quiet}\sffamily #1\par}}
+\newcommand{\linkto}[2]{\href{#1}{\textsf{#2}}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\G}{\mathcal G}
+\newcommand{\eqv}{\Longleftrightarrow}
+\newcommand{\half}{\tfrac12}
+\newcommand{\NB}[1]{\textsf{\bfseries\color{accent}#1}}
+\setlength\emergencystretch{1.85em}
+\widowpenalty=8500
+\clubpenalty=8500
+\displaywidowpenalty=8500
+\pdfinfoomitdate=1
+\pdftrailerid{}
+
+\usepackage{mathtools}
+\newcommand{\lab}[1]{\textsf{\bfseries\color{accent}#1}}
+\newcommand{\warning}[1]{\par\smallskip{\setlength\fboxsep{8pt}\colorbox{palerust}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}}\par\smallskip}
+\newcommand{\inithead}[3]{\widehead{RESEARCH NOTE \quad #1 \quad / \quad #2}{#3}
+\signature{Michael Jorgensen research project \qquad Public draft for independent review}}
+\newcommand{\openaiAT}{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}
+\newcommand{\atlink}[2]{\href{\openaiAT\#L#1}{#2}}
+\newcommand{\atbib}{\bibitem{at} OpenAI, \emph{Arithmetic tensor geometry}, manuscript dated 9 December 2026, December 11 directory, listed in the \href{https://github.com/openai/math/blob/main/history.md\#december-12-2026}{December 12 release}. \href{\openaiAT}{TeX source}, Git blob \texttt{0a77d073455e0aad605714aed0fc009598b633a6}.}
+\newcommand{\scottbib}{\bibitem{scott} P. Scott, \emph{The geometries of 3-manifolds}, Bull. London Math. Soc. \textbf{15} (1983), 401--487, \href{https://doi.org/10.1112/blms/15.5.401}{Lemma 4.8 and Theorems 4.9--4.10}.}
+\newcommand{\orn}[1]{\par\smallskip{\sffamily\small\color{quiet}#1\par}}
+\newcommand{\bn}{\mathbb N}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\expect}{\mathbb E}
+\newcommand{\Star}{\mathsf P}
+\newcommand{\rr}{\operatorname{rank}}
+\newcommand{\GF}{\mathcal F}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\keyline}[2]{\par\smallskip\noindent\textsf{\bfseries\color{accent}#1}\enspace#2\par}

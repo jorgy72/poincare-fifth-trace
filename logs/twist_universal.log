@@ -1,0 +1,4 @@
+surviving divisibility (11, 3, 2, 2) (5, 6, 1, 1) n,n2 11 5 t 31
+bound 98 options 2517 {'pairs': 243192, 'square': 43543, 'integers': 16563, 'pretest': 51, 'divisible': 1}
+small square table, factor pairs and mixed case PASS
+PASS

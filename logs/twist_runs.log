@@ -1,0 +1,22 @@
+25,000 eligible slots, failures 166
+longest success length, first start, end 298 89740 101620
+first two consecutive failures 388700
+Prime powers, modular returns through modulus 500, 80 explicit Pell pairs PASS
+Selected 15 pairwise coprime multipliers
+First power of explicit failure run 125056830827983881660052682115866342248132264193799155068287233217159963648527704086582888597168285217706441628950663278536968622740
+step 0 multiplier divisor 299 competitors ('C', 92) ('D', 1, 65)
+step 1 multiplier divisor 341 competitors ('C', 44) ('D', 1, 31)
+step 2 multiplier divisor 10349 competitors ('D', 79, 2) ('D', 1, 262)
+step 3 multiplier divisor 25393 competitors ('D', 67, 5) ('D', 1, 379)
+step 4 multiplier divisor 78703 competitors ('C', 1492) ('D', 1, 1055)
+step 5 multiplier divisor 3449621 competitors ('D', 701, 35) ('D', 1, 24605)
+step 6 multiplier divisor 454115969 competitors ('C', 50684) ('D', 1, 35839)
+step 7 multiplier divisor 1990912771 competitors ('C', 106124) ('D', 1, 75041)
+step 8 multiplier divisor 26730495901 competitors ('D', 126961, 2) ('D', 1, 421082)
+step 9 multiplier divisor 29977256665 competitors ('D', 15443, 25) ('D', 1, 388231)
+step 10 multiplier divisor 130182895917 competitors ('D', 152083, 9) ('D', 1, 1426665)
+step 11 multiplier divisor 459502322501 competitors ('C', 3605092) ('D', 1, 2549185)
+step 12 multiplier divisor 30990323907161 competitors ('D', 325511, 17) ('D', 1, 5600303)
+step 13 multiplier divisor 68535258330479 competitors ('D', 3640207, 10) ('D', 1, 37654594)
+step 14 multiplier divisor 7471944480967139 competitors ('D', 39131, 2209) ('D', 71, 1217471)
+PASS

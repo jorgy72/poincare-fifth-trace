@@ -1,0 +1,20 @@
+all q through 10000 agree with independent quadratic method, sufficient 1748
+cap 1000000 sufficient 174834 extra failures among multiples of 20 outside multiples of 40 166
+minimal such failure under divisibility 5980 (('C', 92), ('D', 1, 65)) exponents [92, 260]
+minimal such failure under divisibility 6820 (('C', 44), ('D', 1, 31)) exponents [44, 124]
+minimal such failure under divisibility 125860 (('D', 1, 217), ('D', 29, 7)) exponents [868, 812]
+minimal such failure under divisibility 206980 (('D', 1, 262), ('D', 79, 2)) exponents [524, 316]
+minimal such failure under divisibility 363860 (('D', 1, 1610), ('D', 113, 14)) exponents [3220, 3164]
+minimal such failure under divisibility 507860 (('D', 1, 379), ('D', 67, 5)) exponents [1516, 1340]
+minimal such failure under divisibility 881980 (('D', 1, 211), ('D', 11, 19)) exponents [844, 836]
+powers [4] witness (('C', 16), ('D', 2, 5))
+powers [40] witness (('C', 8), ('D', 1, 5))
+powers [4, 40] witness None
+powers [8, 40] witness None
+powers [5980, 6820] witness None
+powers [125860] witness (('D', 1, 217), ('D', 29, 7))
+powers [5, 5980] witness None
+powers [11] witness (('C', 8), ('D', 1, 5))
+powers [10] witness None
+powers [20] witness None
+PASS

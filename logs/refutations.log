@@ -1,0 +1,6 @@
+PASS accepted all four correct test statements
+PASS rejected false trace5 (D 5) 2 = 55, accepted 56
+PASS rejected false trace1 (D 3) 1 = 8, accepted 6
+PASS rejected false states I 1 = 73, accepted 74
+PASS rejected false trace5 I 1 = 29, accepted 30
+First diagnostic: tactic 'decide' proved that the proposition

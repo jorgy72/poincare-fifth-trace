@@ -1,0 +1,7 @@
+Relevant bases [5980, 6820, 125860, 206980, 363860, 507860, 881980, 1574060, 2039180]
+Direct and divisor methods agree for 681 positions. Center 2039180 failing offsets [-299, 0, 299]
+All 299 choices of a zero class give a length-383 template
+Failure of the 299-only rule at length 384 verified
+Literal modulus test agrees on all words of lengths 1..10
+Class count formula verified on small analogues
+PASS

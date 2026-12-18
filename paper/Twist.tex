@@ -1,0 +1,1871 @@
+\documentclass[12pt]{article}
+\newcommand{\papertitle}{The fifth trace and the Poincare sphere}
+\newcommand{\shorttitle}{41\quad / \quad A torus twist for spherical space forms}
+\input{format}
+\linespread{1.13}
+\newcommand{\Poin}{\mathsf P}
+\newcommand{\di}{\mathsf D}
+\newcommand{\cy}{\mathsf C}
+\newcommand{\tet}{\mathsf T}
+\newcommand{\oct}{\mathsf O}
+\newcommand{\ico}{\mathsf I}
+\newcommand{\ttau}{\tau}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\iso}{\simeq}
+\newcommand{\val}{\nu_2}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\vpart}[1]{2^{\val(#1)}}
+\newcommand{\g}{\gcd}
+\newcommand{\dmid}{\mid}
+\begin{document}
+\inithead{41}{INVERSE SPECTRAL GEOMETRY}{The fifth trace and the Poincar\'e sphere}
+
+Take the deck group $G$ of a closed round spherical three-manifold.
+List its commuting pairs $(x,y)$ up to simultaneous conjugation.
+On this finite set the torus Dehn twist acts as a permutation
+\[
+                 \T[x,y]=[x,xy].
+\]
+Write $M$ for the number of states and $\tau_q$ for the number
+fixed after $q$ twists. Equivalently $\tau_q$ is the trace of the
+$q$th power of the permutation matrix. In particular $\tau_0=M$.
+
+\notice{\textbf{The fifth trace suffices.}
+The two integers $(M,\tau_5)$ determine every noncyclic
+spherical quotient up to unrestricted isometry at a fixed round
+scale. They identify the order for a cyclic quotient. No cutoff
+below five does this, even using all earlier traces.}
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Deck group & $M$ & $\tau_1$ & $\tau_2$ & $\tau_3$ & $\tau_4$ &
+\textcolor{accent}{$\tau_5$}\\
+\midrule
+Cyclic, order 16 & 256 & 16 & 32 & 16 & 64 & \textbf{16}\\
+Linked dihedral, order 40 & 256 & 16 & 32 & 16 & 64 & \textbf{56}\\
+\midrule
+Binary icosahedral & 74 & 10 & 18 & 16 & 22 & \textbf{30}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captionline{The last row gives the Poincar\'e homology sphere.
+Its 74 states already suffice for recognition within this class.
+The sharp cutoff is for the full classification problem.}
+
+\block{If only fractions survive.}
+No fixed finite set of normalized traces $\tau_q/M$ works for
+all orders. Two exact readings do work when the first selects the
+second. For recognizing the Poincar\'e sphere alone, powers ten and
+twenty together attain the optimal separation under bounded
+absolute error, even compared with using every power.
+
+\block{One bit from the original problem.}
+With $M$ and $\tau_1$ there is exactly one family of two-way
+ties. The parity of the lowest absolute curl rank resolves each
+one. Appendix A gives this connection. Appendix D classifies
+every finite list of positive powers used with $M$.
+Appendix E treats frequency, finite patterns and entropy.
+
+\orn{This spectrum is a group invariant. Its inputs are those of a
+finite gauge theory on the torus. Ordinary curl or Laplace
+measurements of the unknown manifold have not been shown to
+supply these inputs. All statements in this note are mathematical.}
+
+\newpage
+\section{What the operator measures}
+For a finite group $G$ put
+\[
+ \Omega_G=\{(x,y)\in G^2:xy=yx\}/G,\qquad
+ R_q=\tau_q/M.
+\]
+The quotient takes simultaneous conjugation by $G$. The permutation
+$\T$ is well defined, with inverse $[x,y]\mapsto[x,x^{-1}y]$.
+On the vector space with basis $\Omega_G$, each cycle of length
+$j$ contributes each $j$th root of unity once to the spectrum.
+Thus the spectrum, including multiplicities, gives all traces.
+The trace $\tau_q$ counts every state in a cycle of length
+dividing $q$.
+
+\begin{center}
+\begin{tikzpicture}[x=.55cm,y=.58cm]
+\foreach \x/\s in {0/1,2/2,4/3,6/4,8/5,10/6,12/10}{
+ \node[font=\sffamily\small\bfseries,ink] at (\x,0){\s};}
+\foreach \x/\v in {0/10,2/4,4/2,6/1,8/4,10/1,12/2}{
+ \fill[accent] (\x-.56,.55) rectangle (\x+.56,{.55+.34*\v});
+ \node[above,ink,font=\small] at (\x,{.55+.34*\v}){\v};}
+\draw[quiet] (-1,.55)--(13,.55);
+\node[anchor=west,align=left,font=\sffamily\small,quiet]at(14,2.65)
+ {Cycle counts\\for $2I$};
+\node[anchor=west,font=\sffamily\small,quiet]at(14,0){Length};
+\end{tikzpicture}
+\end{center}
+\captionline{Ten fixed states and four cycles of length five
+give $\tau_5=10+4\cdot5=30$. The sum of the cycle lengths
+with multiplicities is 74.}
+
+\block{A three-manifold interpretation.}
+Let $E_q$ be the oriented circle bundle over a torus of Euler
+number $q$, up to the sign convention. Its fundamental group
+has generators $x,y,t$ with $x$ central and
+$tyt^{-1}=x^qy$. Then
+\[
+             \tau_q=\frac{|\Hom(\pi_1(E_q),G)|}{|G|}.        \tag{1}
+\]
+Indeed a commuting pair contributes exactly the size of its
+common centralizer as choices of $t$ if its orbit is fixed,
+and zero otherwise. Its orbit size cancels this centralizer
+on division by $|G|$. The probe $E_q$ and the spherical
+manifold furnishing $G$ play different roles.
+
+\newpage
+\subsection{A trace formula for any finite group}
+Let $C_G(x)$ be the centralizer of $x$. The states above a
+conjugacy class representative $x$ are the conjugacy classes of
+$C_G(x)$. On them the $q$th power of the twist acts by
+multiplication by the central element $x^q$. In particular
+\[
+ \tau_q=\sum_{[x]\subset G}
+     \#\{[y]\text{ in }C_G(x):x^q y\sim_{C_G(x)}y\}.           \tag{2}
+\]
+For an abelian centralizer the summand is $|C_G(x)|$ if
+$x^q=1$ and zero otherwise.
+
+\block{Known modular data.}
+The permutation realizes the untwisted modular $T$ spectrum of
+the finite group double. On class functions of each centralizer,
+translation by $x$ has eigenvalues $\chi(x)/\chi(1)$ for its
+irreducible characters $\chi$, by Schur's lemma. Inverting the
+twist leaves the multiset unchanged. This is the familiar
+centralizer description \cite{cgr,ff}. Formula (1) is the
+untwisted finite-gauge count \cite{fq,chen}. The binary finite
+subgroups of $\SU(2)$ and their doubles are treated in detail
+by Coquereaux and Zuber \cite{cz}.
+
+In the notation of \cite{kpp}, $M=\beta_{G,2}$. Burnside's
+lemma gives $M/|G|^2=P_3(G)$, the probability that three
+independent uniform elements commute pairwise
+\cite[Theorem 4.5]{ls}. In particular the dihedral value in
+Appendix A also follows from the index-two abelian subgroup
+formula of \cite{ls}. These state counts are prior results.
+
+\block{Relation to the tensor project.}
+In a group basis the indicator
+$1_{g_1g_2g_3g_4=1}$ gives a multiplication constraint when
+one leg is pinned to the identity and another is inverted.
+Repeated use with equal indices on shared variables implements
+the word equations in (1). Summing over the variables counts
+solutions. This is a contraction with specified basis labels.
+It uses information that local changes of basis can erase.
+
+The inverse question considered here is how far one can compress
+this familiar torus action while keeping its ability to distinguish
+spherical spaces. Neither a price functional from arithmetic
+tensor geometry nor the analytic results of earlier project
+notes are hypotheses of the proofs.
+
+\notice{A cyclic group has $M=p^2$ and
+$\tau_q=p\,\gcd(p,q)$ at order $p$. The entire construction
+therefore forgets the slope of a lens space.}
+
+
+\newpage
+\section{All spherical groups, including linked actions}
+The round scale is fixed. We allow orientation reversal. The
+free-action classification \cite{scott,mecchia} gives the cyclic
+case and the four rows below. We use positive integer parameters.
+Let $L$ denote the rotation group in $\SO(3)$, respectively
+dihedral of order $2n$, tetrahedral, octahedral and icosahedral.
+The row and its parameters determine the noncyclic isometry class.
+
+\begin{center}
+\begin{tabular}{@{}lrlll@{}}
+\toprule
+Row & $|G|$ & Restrictions & Link order $e$ & $|L|$\\
+\midrule
+$\di(n,m)$ & $4nm$ & $n\ge2,\ (n,m)=1$ & $(2,m)$ & $2n$\\
+$\tet(m)$ & $24m$ & $m$ odd & $(3,m)$ & $12$\\
+$\oct(m)$ & $48m$ & $(m,6)=1$ & $1$ & $24$\\
+$\ico(m)$ & $120m$ & $(m,30)=1$ & $1$ & $60$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captionline{Parentheses in the restriction and link columns denote
+gcd. The Poincar\'e sphere has row $\ico(1)$.}
+
+In $\SU(2)^2$ the lift is the subgroup of $2L\times C_{2em}$
+matching in a prescribed common quotient $C_e$. Divide by the
+diagonal pair $(-1,-1)$. The resulting group surjects to $L$,
+with central kernel $H$ cyclic of order $h=2m$. Indeed the
+kernel can be represented using first coordinate 1, with the
+second in the kernel of the cyclic map. Two elements commute in
+$G$ exactly when their first coordinates commute upstairs. The
+second coordinates always commute, so the quotient cannot
+cancel a nontrivial first-coordinate commutator.
+
+The only elements centralizing $2L$ in $\SU(2)$ are $\pm1$
+since $2L$ is nonabelian. Hence $H$ is the full center. For a
+noncentral $x$ over a rotation $g$, the centralizer upstairs on
+the left is the circle of its axis intersected with $2L$.
+Write $r_g$ for the order of the rotations in $L$ on that axis.
+Then $C_G(x)$ is abelian of order $h r_g$ and cyclic. Indeed
+any abelian group acting freely and unitarily on the round sphere
+in real dimension four has a faithful complex character after
+simultaneous diagonalization of its complexified action. An
+eigenvalue one for a nonidentity element would give a real fixed
+vector.
+
+\newpage
+\subsection{The formula}
+For $q\ge0$ set $F=\gcd(q,2m)$, $u=q/F$ and $\epsilon=[F\mid m]$,
+where brackets denote indicators. In particular $F=h$ and
+$\epsilon=0$ at $q=0$. Write $E_j=[j\mid u]$. The full formula is
+\[
+            \boxed{\displaystyle
+            \tau_q=mF\big(K+W\epsilon+V(u)\big).}             \tag{3}
+\]
+\begin{center}
+\begin{tabular}{@{}llllr@{}}
+\toprule
+Row & $K$ & $W$ & $V(u)$ & $M/m^2$\\
+\midrule
+$\di$ & $n+3$ & $3[2\mid n]$ &
+ $n(\gcd(n,u)-1)+4E_2$ & $2(n^2+7)$\\
+$\tet$ & $7$ & $1$ & $2E_2+12E_3$ & $42$\\
+$\oct$ & $8$ & $2$ & $6E_2+6E_3+8E_4$ & $56$\\
+$\ico$ & $9$ & $1$ & $2E_2+6E_3+20E_5$ & $74$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captionline{The distinction between $\epsilon$ and $[u\text{ odd}]$
+matters when $q$ contains exactly the full 2-part of $2m$.}
+
+\begin{proof}
+A conjugacy class above a nonidentity rotation $g$ has size
+$|L|/r_g$. Thus the total number of classes is
+\[
+                h+\frac h{|L|}\sum_{g\ne1} r_g=mK.
+\]
+Let $z$ be the unique involution of $H$. A translate of a
+conjugacy class by a central element can coincide with the
+original only for $1$ or $z$. Indeed conjugation upstairs fixes
+the second coordinate, and the diagonal quotient can change
+it only by a sign. The classes fixed by $z$ are exactly those
+whose first-coordinate lifts are conjugate in $2L$ to their
+negatives. Surjectivity of the lift onto $2L$ suffices here.
+The number of such classes is $mW$.
+
+In $H$ the equation $x^q=1$ has $F$ solutions and $x^q=z$
+has $F\epsilon$ solutions. Thus the part of (2) from central
+$x$ gives $mF(K+W\epsilon)$.
+
+\newpage
+For noncentral $x$, all lifts of a fixed rotation $g$ in $G$
+form a coset of $H$ in the same cyclic centralizer of order
+$hr_g$. The subgroup killed by $q$ there has size
+$\gcd(q,hr_g)$. Its projection to the group of rotations on the
+axis has size
+\[
+             \gcd(q,hr_g)/F=\gcd(u,r_g)
+\]
+since $\gcd(u,h/F)=1$. Therefore precisely $F$ lifts are killed
+when $\operatorname{ord}(g)\mid u$, and none otherwise.
+Dividing their number by the class size and multiplying by the
+centralizer size gives
+\[
+ V(u)=\frac{2}{|L|}
+           \sum_{\substack{g\ne1\\ \operatorname{ord}(g)\mid u}}r_g^2.
+\]
+These sums are conjugacy-invariant. For the dihedral row there
+are $n-1$ nonidentity rotations on the principal axis with
+$r_g=n$ and $n$ transverse half turns with $r_g=2$.
+For the other rows the triples
+$(\operatorname{ord}(g),r_g,\text{number})$ are
+\[
+ \begin{array}{c|l}
+ \tet &(2,2,3),\ (3,3,8)\\
+ \oct &(2,2,6),\ (2,4,3),\ (3,3,8),\ (4,4,6)\\
+ \ico &(2,2,15),\ (3,3,20),\ (5,5,24).
+ \end{array}
+\]
+They yield the stated $V$ and $K$. For $W$, the trace in
+$\SU(2)$ forces a lift conjugate to its negative to have trace
+zero. The corresponding rotation is a half turn. Such a lift is
+conjugate to its negative exactly when a rotation in $L$
+reverses the axis. In the polyhedral rows every half-turn axis
+admits this reversal. For example the centralizer of each half
+turn in $L$ has twice the order of its axial subgroup, by its
+conjugacy class size. In the dihedral row the principal half turn
+exists only for even $n$, and the transverse axes admit a reversal
+exactly then. Counting the corresponding classes gives $mW$.
+\end{proof}
+
+\warning{For odd $n$, the two binary classes above transverse
+half turns are exchanged by the sign. Counting them as fixed
+gives a false inverse result. The smallest direct table check
+exposing this error is $\di(3,1)$, with $\tau_1=6$ instead of 8.}
+
+
+\newpage
+\section{The sharp cutoff with the state count}
+\begin{theorem}\label{five}
+Among all spherical groups the pair $(M,\tau_5)$ determines
+the row and all its parameters. The least uniform cutoff for
+traces beginning at zero is five.
+\end{theorem}
+\begin{proof}
+For a cyclic group the parameter is its order. Form
+\[
+             J=M/\tau_5^2,\qquad
+             U=\begin{cases}
+             J&J\ge 1/8,\\
+             25J&J<1/8.
+             \end{cases}                                      \tag{4}
+\]
+For $\cy,\tet,\oct$ the fifth trace is the first trace
+multiplied by the gcd with five of $p,m,m$ respectively.
+For $\ico$ we have $\tau_5=30m$. Thus (3) gives
+\[
+ \begin{array}{c|cccc}
+       &\cy&\tet&\oct&\ico\\ \hline
+    U  &1&21/32&14/25&37/18 .
+ \end{array}
+\]
+
+For $\di(n,m)$ put $a=3$ if $n$ is odd and $a=6$ otherwise.
+When $5\nmid n$ the fifth trace is $m(n+a)\gcd(5,m)$.
+When $5\mid n$ it is $m(5n+a)$ because $5\nmid m$.
+Consequently
+\[
+ \begin{split}
+       U&=\frac{2(x^2+d)}{(x+a)^2},\\
+ (x,d)&=\begin{cases}
+    (n,7)&5\nmid n,\\
+    (5n,175)&5\mid n.
+ \end{cases}
+ \end{split}                                                   \tag{5}
+\]
+To check which branch of (4) applies, the right side of (5)
+lies in $[11/32,100/49]$, as detailed next. This entire interval
+and the four isolated numbers above lie strictly above $1/8$.
+Dividing any of them by 25 gives a number below $1/8$.
+
+\newpage
+\subsection{Excluding the isolated numbers}
+For $d=7$ the functions in (5) increase with $x$ on the
+relevant integers of either parity, by the sign of $ax-7$ for
+$x\ge3$ odd or $x\ge2$ even. They tend to two from below.
+Checking the initial values suffices to compare with the
+isolated rows.
+\begin{center}
+\begin{tabular}{@{}rr|rrrrrrr@{}}
+\toprule
+$a$ & quantity & \multicolumn{7}{c}{Initial values}\\
+\midrule
+$3$ & $x$ &3& 5& 7& & & &\\
+    & ratio & $8/9$ & $1$ & $28/25$&&&&\\
+\midrule
+$6$ & $x$ &2&4&6&8&10&12&14\\
+    & ratio & $11/32$ & $23/50$ & $43/72$ & $71/98$ &
+              $107/128$ & $151/162$ & $203/200$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The equality with the cyclic row at $x=5$ is excluded by
+$5\nmid n$. It explains why the first trace alone has a
+collision even with the state count.
+
+For $d=175$ the case $n=5$ gives $100/49$. For $n\ge10$
+we have $x\ge50$, and the ratio lies strictly between one and
+two. Indeed $175<2ax+a^2$ and $x^2-2ax-a^2+350>0$.
+Also $100/49<37/18$. Thus no dihedral row meets any isolated row.
+
+\block{Comparing two dihedral rows.}
+Suppose the value (5) is repeated with $(x,a,d)$ and $(y,b,e)$.
+Write
+\[
+  x+a=rt,\qquad y+b=st,\qquad (r,s)=1,\qquad
+  f=a^2+d,\qquad g=b^2+e .
+\]
+After canceling $t^2$ and the leading terms, equality reads
+\[
+              2rs(as-br)t=fs^2-gr^2 .                       \tag{6}
+\]
+Reduction modulo $r$ and modulo $s$ gives $r\mid f$ and
+$s\mid g$. This removes the unbounded search over $n$.
+
+\newpage
+\subsection{A small divisibility check}
+The two types $(a,d),(b,e)$ come from four possibilities.
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Type & $(a,d)$ & $f$ & Possible $r$\\
+\midrule
+A & $(3,7)$ &16 & $1,2,4,8,16$\\
+B & $(6,7)$ &43 & $1,43$\\
+C & $(3,175)$ &184 & $1,2,4,8,23,46,92,184$\\
+D & $(6,175)$ &211 & $1,211$\\
+\bottomrule
+\end{tabular}
+\end{center}
+When $as=br$, the right side of (6) must vanish, forcing
+$d/a^2=e/b^2$. These four quotients are distinct. The types
+agree and $r=s$, so $x=y$. Otherwise divide the right side
+by $2rs(as-br)$, keep a positive integer quotient $t$, and
+set $(x,y)=(rt-a,st-b)$. Listed below are all candidates before
+testing the restrictions on $x,y$, up to exchange.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Types & Candidates $(x,y)$\\
+\midrule
+AA & $(5,1),(21,0)$\\
+AB & $(13,-2)$\\
+AC & $(-2,1),(117,57),(277,32)$\\
+AD & $(43,17),(77,14)$\\
+BC & $(-3,9)$\\
+BD & $(768,12)$\\
+CC & $(89,43),(733,29),(204,33),(2849,28)$\\
+CD & $(73,13)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every entry fails $x,y\ge2$ or divisibility by 25 in a type
+C or D position. This proves injectivity of (5). Once the
+row and $n$ are given, $M$ specifies $m$ by (3), or $p$ by
+$M=p^2$. Finally the first two rows of the opening table agree
+through power four, and differ at five. This proves sharpness.
+\end{proof}
+
+The divisibility step including its reduction from arbitrary
+integers is checked by \mcode{TwistRatios.lean}. The separate
+script \mcode{twist\_rows.py} prints this candidate table.
+
+
+\newpage
+\section{When only normalized traces are reported}
+\begin{theorem}\label{adaptive}
+No fixed finite list of $R_q$ determines the spherical row
+and parameters in all orders. Two exact readings suffice if
+the second power is selected after reading the first. Two are
+necessary in this model.
+\end{theorem}
+\begin{proof}
+Take any prime $\ell\ge11$. Put
+\[
+ L=\lcm(1,\ldots,\ell-1),\qquad
+ m=(\ell+3)L,\qquad p=2(\ell^2+7)L.
+\]
+Compare $\di(\ell,m)$ with $\cy_p$. We have $(m,\ell)=1$
+and $\ell\nmid p$. For $1\le q<\ell$, $q$ divides both $m$
+and $p$. In (3), $F=q$, $u=1$ and $W=0$. Thus
+\[
+           R_q(\di(\ell,m))=q/p=R_q(\cy_p).
+\]
+At $q=\ell$ the cyclic fraction returns to $1/p$ while the
+dihedral fraction is $(\ell^2+3)/((\ell+3)p)>1/p$. This is
+exactly their first difference. Since $\ell$ is unbounded,
+one can defeat any fixed finite list. Negative powers add no
+information.
+
+\block{An adaptive rule.}
+Read $y=R_1$ and then $R_Q$, where $Q$ is the smallest power
+of two at least $17/y$. The table gives $|G|y\le17$.
+For example the dihedral product is at most
+$2n(n+6)/(n^2+7)$ and the icosahedral one is $600/37$.
+Thus $Q$ contains at least the entire 2-part of the order.
+It fixes exactly the states in cycles of power-of-two length,
+since every cycle length divides $|G|$.
+
+Write $\nu_2(s)$ for the exponent of 2 in $s$.
+The ratio $B=R_Q/y=\tau_Q/\tau_1$ is now independent of the
+odd part of $m$. We give the full decoder on the next page.
+
+\newpage
+\subsection{Decoding the two readings}
+The formulas follow from (3), with $d$ in each dihedral row
+defined as indicated.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Row & $y$ & $B$ & Parameter\\
+\midrule
+$\cy_p$ & $1/p$ & $\vpart p$ & \\
+$\di(n,m)$ odd $n$ & $\frac{n+3}{2(n^2+7)m}$
+    & $d(1+\frac4{n+3})$ & $d=\vpart{2m}$\\[2pt]
+$\di(n,m)$ even $n$ & $\frac{n+6}{2(n^2+7)m}$
+    & $\frac{2(dn+7)}{n+6}$ & $d=\vpart n$\\[2pt]
+$\tet(m)$ & $4/(21m)$ & $9/4$ &\\
+$\oct(m)$ & $5/(28m)$ & $22/5$ &\\
+$\ico(m)$ & $5/(37m)$ & $11/5$ &\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both dihedral formulas lie strictly in $(d,2d)$. For the even
+case this uses $dn+14>6d$, since $n\ge d$ and
+$d^2-6d+14>0$. Thus the cyclic case is recognized and the
+candidate power $d$ is fixed. Each dihedral expression is
+strictly monotone in $n$ of its given parity with $d$ fixed.
+
+If odd $u$ and even $v$ in the same interval gave equality,
+\[
+                u=1+\frac{48d-56}{d(v-6)+14}.
+\]
+The denominator is positive. As $u\ge3$, this requires
+$v\le30-42/d<30$. For $v=2,4,\ldots,28$ and $d=\vpart v$,
+the reduced denominators on the right are, in order,
+\[
+        3,\,3,\,7,\,15,\,11,\,19,\,3,\,87,\,43,\,35,\,23,\,
+                  79,\,27,\,3 .
+\]
+Thus no integer occurs.
+
+The even row starts at $11/4$ for $d=2$ and $23/5$ for $d=4$,
+missing all three polyhedral constants. In the odd row the only
+candidates for $\tet,\oct,\ico$ have $n=29,37,37$ respectively.
+At $n=29$ the first reading is $1/(53m)$, incompatible with
+$4/(21m')$ for odd $m'$. At $n=37$ it is $5/(344m)$,
+incompatible by powers of two with either remaining row at odd
+$m'$. Now $y$ determines the scale parameter. This proves the
+theorem.
+\end{proof}
+
+\newpage
+\section{Optimal tests for the Poincar\'e sphere}
+We now want a yes-or-no test for the single target
+$\Poin=\ico(1)$. For a nonempty set $S$ of powers use the gap
+\[
+ \Delta(S)=\inf_{G\ne\Poin}\ \sup_{q\in S}
+                         |R_q(G)-R_q(\Poin)|,                 \tag{7}
+\]
+where $G$ ranges over the other spherical deck groups. For a
+fixed list and an adversarial absolute error at most $\delta$
+per entry, disjoint error boxes are assured when
+$2\delta<\Delta(S)$. If the infimum is attained, the midpoint
+of the two lists is ambiguous at half the gap.
+
+\begin{theorem}\label{optimal}
+The best single positive power gives gap $27/296$. The
+maximizers are exactly $q=2\cdot5^j$ with $j\ge1$.
+Two powers already realize the full gap
+\[
+           \Delta(\{10,20\})=\Delta(\N_{>0})=6/37 .
+\]
+For these optimal tests the rival $\di(5,1)$ realizes the
+infimum. Thus the largest tolerable radius as a supremum is
+$27/592$ for one reading and $3/37$ for two or more.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[x=41cm,y=4.35cm]
+\foreach \x in {.75,.80,.85,.90,.95,1}{
+\draw[quiet!14](\x,0)--(\x,1.06);
+\node[below,quiet,font=\footnotesize]at(\x,0){$\x$};}
+\draw[quiet] (.75,0)--(1,0);
+\foreach \y/\j/\u/\v in {.34/10/{29/37}/{7/8},.84/20/{31/37}/1}{
+\node[anchor=east,ink,font=\small]at(.744,\y){$q=\j$};
+\draw[accent!80,line width=1.4pt] (\u,\y)--(\v,\y);
+\fill[accent](\u,\y) circle(2.8pt);
+\draw[rust,fill=rust] (\v,\y) +(-2.3pt,-2.3pt) rectangle +(2.3pt,2.3pt);
+\node[anchor=south,font=\small,accent]at(\u,\y){$\Poin$};
+\node[anchor=south,font=\small,rust]at(\v,\y){$\di(5,1)$};}
+\end{tikzpicture}
+\end{center}
+\captionline{Fractions fixed at the two powers. The target
+moves from $29/37$ to $31/37$. The hardest simultaneous rival
+moves from $7/8$ to $1$. Both rows are actual manifolds.}
+
+
+\newpage
+\subsection{Proof of the lower bounds}
+Fix $q=2\cdot5^j$ with $j\ge1$. Formula (3) gives
+$R_q(\Poin)=29/37$. The other icosahedral rows divide this
+by $m\ge7$. For the tetrahedral and octahedral rows (3) gives
+at most $14/42$ and $16/56$ respectively. For cyclic groups the
+answer is one or at most $1/2$.
+
+For $\di(n,m)$ set $A=\gcd(n,5^j)$, $B=\gcd(m,5^j)$.
+Now $F=2B$, $u=5^j/B$ is odd and $\gcd(n,u)=A$. The term
+$W\epsilon$ is zero since for even $n$ the parameter $m$ is
+odd. Thus
+\[
+        R_q=\frac{B}{m}\frac{An+3}{n^2+7}.
+\]
+If $A<n$ then $A\le n/2$ and the result is below $1/2$.
+If $A=n$, then $n$ is a positive power of five and $B=1$.
+Again $m\ge2$ gives a result below $1/2$. The remaining values are
+\[
+             1-\frac4{n^2+7}\ge\frac78
+\]
+with equality precisely at $n=5$.
+
+We have already proved the lower bound $7/8-29/37=27/296$
+for every such $q$, and equality at $\di(5,1)$.
+
+\block{Use ten and twenty together.}
+At ten, every rival except $\di(5,1)$ gives either one or at
+most $1/2$. Both alternatives are more than $6/37$ from
+$29/37$. At twenty the exceptional rival is at one, precisely
+$6/37$ from the target $31/37$.
+
+\block{At the first power.}
+For comparison the nearest rival at one is $\di(6,1)$, at
+distance $6/43-5/37=7/1591$. To check this from the decoder
+table, the two dihedral expressions at $m=1$ decrease separately
+in $n$. It suffices to check odd $n=3,5$ and even $n=2,4,6,8$.
+For $m>1$ only $n=2$ can exceed $1/8$ before imposing
+coprimality, and then $m\ge3$. The other rows are immediate.
+
+\newpage
+\subsection{Why another power cannot improve the result}
+Both $\Poin$ and $\di(5,1)$ have exponent dividing 60.
+Therefore their trace fractions depend only on $d=(q,60)$.
+Here the last column gives a possibly different witness against
+the optimality of a single power.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$d$ & Target & $\di(5,1)$ & Absolute gap & Single-test rival\\
+\midrule
+1 & $5/37$ & $1/8$ & $3/296$ & $1/7$\\
+2 & $9/37$ & $1/4$ & $1/148$ & $1/4$\\
+3 & $8/37$ & $1/8$ & $27/296$ & $1/5$\\
+4 & $11/37$ & $3/8$ & $23/296$ & $1/3$\\
+5 & $15/37$ & $7/16$ & $19/592$ & $1/3$\\
+6 & $15/37$ & $1/4$ & $23/148$ & $1/3$\\
+10 & $29/37$ & $7/8$ & $27/296$ & $7/8$\\
+12 & $17/37$ & $3/8$ & $25/296$ & $1/2$\\
+15 & $18/37$ & $7/16$ & $29/592$ & $1/2$\\
+20 & $31/37$ & $1$ & $6/37$ & $7/8$\\
+30 & $35/37$ & $7/8$ & $21/296$ & $1$\\
+60 & $1$ & $1$ & $0$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The maximum of column four gives the simultaneous upper
+bound, attained at twenty. In column five a reciprocal $1/s$
+comes from the cyclic group of order $sq$. At $d=10$ use
+$\di(5,1)$. At $d=20$, write $a=\nu_2(q)\ge2$. Use the linked
+row $\di(5,2^{a-1})$. Here $F=2^a$ and $u$ is an odd multiple
+of five, giving $7/8$ in (3). In particular the power twenty
+alone admits a much closer rival than the one in column three.
+
+All single-test bounds are strictly smaller than $27/296$
+except at $d=10$. If a prime $\ell\ge7$ divides $q$, even the
+spherical group $\ico(\ell)$ gives the target exactly by (3).
+This leaves exactly $2\cdot5^j$, $j\ge1$, proving
+Theorem~\ref{optimal}.\hfill$\square$
+
+\newpage
+\section{Checks, limitations and possible prior art}
+\block{Where the calculation can fail.}
+A crossed pair of spherical rows in $(M,\tau_5)$, or a free
+action outside the stated classification, would challenge the
+main theorem. An example with normalized power ten in
+$(1/2,1)$ other than $\Poin$ and $\di(5,1)$ would challenge
+the two-reading proof. Each claim can be tested at a given finite order.
+
+\block{Direct computation.}
+The script \mcode{twist\_tables.py} constructs actual
+multiplication tables and conjugation orbits, then compares every
+trace over a common period with (3). Together with
+\mcode{twist\_orbits.py} it covers both groups in the sharp pair.
+The first attempt treated every lift of a half turn as conjugate
+to its negative. It suggested a cutoff at eleven. The direct
+calculation falsified the assumption. Indeed $\cy_{16}$ and
+$\di(5,2)$ have the same state count and the same eleventh
+trace 16 as well. The failed prediction is retained here to
+make the correction testable.
+
+\block{Arithmetic verification.}
+\mcode{twist\_rows.py} also finds no collision in
+$(M,\tau_5)$ among 251,578 rows through group order 100,000,
+counting only one cyclic row per order. It checks the late
+separation construction on selected primes through 1009.
+\mcode{twist\_adapt.py} decodes all 120,513 rows through
+order 50,000. These checks use the formulas.
+\mcode{TwistRatios.lean} verifies (5)--(6).
+\mcode{TwistDecoder.lean} proves injectivity of $(M,\tau_5)$
+on all five explicit rows with positive scale and $n\ge2$.
+The geometric classification, the derivation of the trace
+formulas and the normalized results remain written proofs.
+
+\block{Publication question.}
+The binary ranks and the modular data are prior art. A
+potentially useful contribution is the sharp small set of traces
+for the full family, including links, with the contrast between
+fixed and adaptive sampling after normalization. A literature
+search did not settle priority for those inverse statements.
+They merit specialist review before any claim of originality.
+
+\warning{This is a test on a finite permutation. There is no
+experimental protocol here for obtaining it from observed
+cosmic radiation or from a portion of a curl spectrum.}
+
+\newpage
+\appendix
+\section{The exact ambiguity at the first power}
+Here we prove the cutoff again when earlier traces are available.
+Section 3 proves the stronger two-count claim. We also give a
+connection to curl data and test other powers alongside $\tau_1$.
+
+\begin{prop}\label{one}
+The only distinct rows with the same $(M,\tau_1)$ are
+\[
+             \cy_{8m}\quad\hbox{and}\quad\di(5,m),
+             \qquad 5\nmid m.                                \tag{8}
+\]
+Here, as throughout, a cyclic row counts only the order.
+\end{prop}
+\begin{proof}
+First reduce $M$ modulo 8 and 16. For even $n$, $m$ is odd
+and the dihedral value is $6\bmod 8$. For odd $n$ it is
+$0\bmod16$. The tetrahedral and icosahedral values are
+$2\bmod8$, and the octahedral value is $8\bmod16$. None
+of these three can be a square. Their three coefficients
+$42,56,74$ are in different rational square classes.
+It follows that only dihedral pairs of the same parity, or
+a cyclic and an odd dihedral row, need comparison.
+
+Divide $\tau_1$ by $\sqrt{M/2}$. The cyclic result is $\sqrt2$.
+The dihedral result is $(n+a)/\sqrt{n^2+7}$, with $a=3$ for
+odd $n$ and $a=6$ for even $n$. The derivative has the sign of
+$7-an$, negative on each relevant range. In the odd case
+equality with $\sqrt2$ requires $(n-1)(n-5)=0$. Then $M$
+forces the cyclic order $8m$. Conversely (8) works directly.
+\end{proof}
+
+\block{One bit from curl.}
+At unit scale, add the parity of the total rank at absolute curl
+frequency 2. The two eigenspaces upstairs are the adjoint
+three-spaces of the two factors of $\mathrm{SO}(4)$, in the
+sense of its double cover \cite{bar}. Each cyclic rotation
+projection fixes dimension 1 or 3. The noncyclic rotation
+projection fixes dimension zero. Hence this parity is even
+for cyclic rows and odd for all other rows. It resolves (8).
+The bit is necessary in the worst case by (8). No inference
+of $M$ or $\tau_1$ from curl is assumed.
+
+\block{What if volume is given?}
+At a known round scale, volume gives $|G|$. Then $M$ suffices.
+Indeed $M/|G|^2$ is 1 for the cyclic row, $(1+7/n^2)/8$
+for the dihedral row, and respectively $7/96,7/288,37/7200$
+for the three remaining rows. The dihedral ratio is strictly
+decreasing and lies strictly between $1/8$ and 1.
+
+\newpage
+\subsection{Exactly which extra powers resolve the ambiguity?}
+Fix a finite set $S$ of positive powers containing 1.
+We are still given $M$. Put $b_q=\val(q)$ and define
+\[
+ L=\max\bigl(\{0\}\cup\{b_q-1:q\in S,\ 5\nmid q\}\bigr),
+ \qquad H=\min_{q\in S,\ 5\mid q}(b_q-3),
+\]
+where the empty minimum is $+\infty$.
+\begin{prop}\label{choice}
+The list identifies all rows exactly when $L>H$.
+In particular $(M,\tau_1,\tau_q)$ works if and only if
+$5\mid q$ and $8\nmid q$.
+\end{prop}
+\begin{proof}
+In (8) put $k=\val(m)$, $b=b_q$ and divide both traces by
+$m\gcd(2m,q)$. Formula (3) gives
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & $b\le k+1$ & $b=k+2$ & $b\ge k+3$\\
+\midrule
+$\cy_{8m}$ & 8 & 16 & 32\\
+$\di(5,m)$ if $5\nmid q$ & 8 & 12 & 12\\
+$\di(5,m)$ if $5\mid q$ & 28 & 32 & 32\\
+\bottomrule
+\end{tabular}
+\end{center}
+All entries coincide between the two groups precisely when
+$L\le k\le H$. Every nonnegative $k$ occurs by taking $m=2^k$.
+\end{proof}
+
+\block{When zero is unavailable.}
+No finite list of positive raw powers fixed in advance works
+without $M$. For a prime $\ell\ge11$ take
+$m=\lcm(1,\ldots,\ell-1)$ and $p=(\ell+3)m$. At every
+$1\le q<\ell$, both $\di(\ell,m)$ and $\cy_p$ give $\tau_q=pq$.
+At $\ell$ the two results are $m(\ell^2+3)$ and $p$.
+
+Two adaptive positive readings suffice. First take $t=\tau_5$.
+The table gives $|G|\le 5t$. Now query the least common multiple
+of $1,\ldots,5t$. This fixes every state and so gives $M$.
+The rule counts readings only. Its second power can be very large.
+
+\newpage
+\section{Other single powers with the state count}
+Call a positive power $q$ sufficient if $(M,\tau_q)$ identifies
+all the rows. Proposition~\ref{choice} implies $5\mid q$ and
+$8\nmid q$ are necessary. They are sufficient under a simple
+restriction on the odd prime factors.
+
+\begin{theorem}\label{primepowers}
+Suppose every odd prime $\ell$ dividing $q$ satisfies
+$\ell^2\nmid x^2+7$ for every integer $x$. Then $q$ is
+sufficient exactly when $5\mid q$ and $8\nmid q$.
+In particular the sufficient powers among $2^i3^j5^k7^l$
+are exactly those with $i\le2$ and $k\ge1$.
+\end{theorem}
+
+\begin{proof}
+The prime condition holds for $3,5$ by reduction modulo the
+prime and for $7$ by reduction modulo $49$. Let $q$ satisfy
+the two necessary conditions. By the congruence argument of
+Proposition~\ref{one}, consider only dihedral rows and their
+possible cyclic rivals. The odd factor
+\[
+ f=\gcd(q_{\rm odd},m)
+\]
+is common across all such rows with the same $M$, using $p$
+in place of $m$ for cyclic groups. Indeed for each odd
+$\ell\mid q$ one recovers $\nu_\ell(m)=\lfloor\nu_\ell(M)/2\rfloor$.
+
+Write $i=\val(q)$ and normalize $\tau_q$ by dividing by
+$2^{\min(i,1)}f\sqrt{M/2}$. Set
+\[
+  g_{A,a}(n)=\frac{An+a}{\sqrt{n^2+7}},
+  \qquad A=\gcd(n,q/\gcd(2m,q)).
+\]
+For a cyclic rival $4\mid p$ since $16\mid M$. The possible
+normalized values from (3) are as follows.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+ & Cyclic & Dihedral & Conditions\\
+\midrule
+$i=0$ & $\sqrt2$ & $g_{A,a}$ & $A$ odd, $a=3$ odd $n$, $6$ even $n$\\
+$i=1$ & $\sqrt2$ & $g_{A,3}$ & $A$ odd\\
+$i=2$ & $2\sqrt2$ & $g_{A,7}$ & $m$ odd, $A\equiv n\bmod2$\\
+      &            & $2g_{A,3}$ & $m$ even, $A,n$ odd\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+For $3\le a\le7$ and $A\mid n$, Cauchy--Schwarz gives the
+upper bound in
+\[
+ A-\frac{1}{2\sqrt{n^2+7}}< g_{A,a}(n)
+ \le \sqrt{A^2+a^2/7}.
+\]
+The lower bound uses $A(\sqrt{n^2+7}-n)<7/2$.
+Thus $g_{A,a}$ lies strictly between $A-1/6$ and $A+11/6$,
+and $g_{A,7}>A$. Within a single line of the table,
+$n$ has fixed parity, so $A$ has fixed parity. The indicated
+intervals are disjoint. It follows that $A$ is determined.
+
+For fixed $A,a$ the derivative has the sign of $7A-an$.
+For $a=7$ we have $n\ge A$. For $a=6$ we have $n\ge2A$.
+Both give strict decrease on the relevant range. For $a=3$,
+multiples from $3A$ onward give strictly decreasing values
+above $A$. The value at $2A$ exceeds that at $3A$ since
+the difference of squares is
+\[
+ \frac{A^2(A^2+3)}{(4A^2+7)(9A^2+7)}>0.
+\]
+The point $n=A$, when allowed here, has $A\ge3$ and value
+at most $A$. This proves injectivity within each line.
+
+For a cyclic match, $n$ must be odd. The equation
+$g_{A,3}=\sqrt2$ forces $A=1$ and $n=5$, incompatible with
+$5\mid q$ and $(n,m)=1$. Also $g_{A,7}=2\sqrt2$ is impossible.
+For odd $A\ge3$ the result exceeds 3, and for $A=1$ equality
+in the upper bound would require $n=1$.
+
+\block{Remaining comparison at $i=2$.}
+Suppose $g_{A,7}(n)=2g_{B,3}(n')$ on the last two lines.
+Both $n,n'$ are odd by the state count, hence so are $A,B$.
+For $B\ge3$ the right side is in $(2B-1/4,2B+1)$.
+Then $A\le2B-1$ and the left side is at most
+$\sqrt{(2B-1)^2+7}<2B-1/4$. For $B=1$ the right side is
+in $(2,3]$ by monotonicity on odd $n'\ge3$. This forces $A=1$,
+$n=3$ or $5$. The latter is excluded. At $n=3$ the left side
+is $5/2$, so $n'$ would be $1/3$ or $31/3$. This completes
+the proof.
+\end{proof}
+
+\newpage
+\section{A terminating decision for any prescribed power}
+The prime condition cannot simply be deleted from
+Theorem~\ref{primepowers}. Here are two obstructions.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$q$ & Dihedral & Cyclic & common $M=\tau_q$ & fifth traces\\
+\midrule
+5,980 & $\di(65,1)$ & $\cy_{92}$ & 8,464 & 328, 92\\
+6,820 & $\di(31,1)$ & $\cy_{44}$ & 1,936 & 34, 44\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each case $q$ is divisible by both group exponents. The
+complete direct orbit check is in \mcode{twist\_orbits.py}.
+There are infinitely many such failures even among powers
+divisible by five and not by eight. Take $n^2-2x^2=-7$ with
+$n$ odd and $x\equiv2\bmod4$. The pair $\di(n,1),\cy_{2x}$
+agrees at zero and at $\lcm(4n,2x,5)$. Start at $(65,46)$ and
+iterate $(n,x)\mapsto(17n+24x,12n+17x)$. The equation and
+both residues persist, and the powers are unbounded.
+
+\block{Reduction of the common scale.}
+Write two possible scales as $m=sw$, $m'=rw$, $(r,s)=1$,
+with the first row dihedral. We may take $w\mid q$. Replacing
+$w$ by $\gcd(w,q)$ preserves each gcd with $q$ in the formulas,
+including those involving $2m$. It preserves $[F\mid m]$
+because $F\mid q$. The two state counts scale by the same
+square and the traces by the same first power. Admissibility
+is preserved on decreasing the common factor this way.
+
+Set $v=\gcd(q,2w)$ and $Q=q/v$. In the first row put
+\[
+ A=\gcd(n,Q),\qquad a=3+3\epsilon[2\mid n]+4[2\mid u].
+\]
+Indeed $F=v\gcd(Q,s)$ and $\gcd(n,s)=1$, so
+$\gcd(n,u)=A$. The trace equals
+$sw\,v\gcd(Q,s)(An+a)$. The offset $a$ belongs to $\{3,6\}$
+for odd $q$, to $\{3\}$ for even $q$ and odd $Q$, and to
+$\{3,7\}$ otherwise.
+
+\block{Cyclic competitor.}
+Equality of states forces $s=1$ and $r^2=2(n^2+7)$. Equality
+of traces gives $v(An+a)=r\gcd(q,rw)$. Since
+$v\mid 2\gcd(q,rw)$, we have $r\mid2(An+a)$. Hence
+\[
+ r\mid 2(7A^2+a^2)
+ =2A^2(n^2+7)+2(a-An)(An+a).
+\]
+Enumerate $A\mid Q$, the offsets and these divisors. Compute
+$n$ from $r$ and check (3) and the original restrictions.
+
+\newpage
+\block{Two dihedral rows.}
+Use $n'$ and $B,b$ for the second row. Put
+$R=r\gcd(Q,r)$ and $S=s\gcd(Q,s)$. The equality of traces
+gives $S(An+a)=R(Bn'+b)$. Because $(R,S)=1$, some positive
+integer $t$ satisfies
+\[
+ An+a=Rt,\qquad Bn'+b=St.
+\]
+Equality of states gives $s^2(n^2+7)=r^2(n'^2+7)$.
+In particular $R\mid r^2\mid n^2+7$, so
+$R\mid 7A^2+a^2$. Likewise $S\mid7B^2+b^2$. This gives
+finite lists for both tuples $(A,a,r,R)$ and $(B,b,s,S)$.
+
+Substituting into the state equation gives the quadratic
+\[
+ (Bs)^2\big((Rt-a)^2+7A^2\big)
+  =(Ar)^2\big((St-b)^2+7B^2\big).
+\]
+If identically equal, compare the positive leading square
+roots and the linear terms. This gives $BsR=ArS$ and
+$Bsa=Arb$. The constants now force $s=r$, hence $R=S$,
+$A=B$ and $a=b$. This produces identical rows only.
+Otherwise check the at most two positive integral roots,
+reconstruct $n,n'$ and test the rows from scratch.
+
+\notice{\textbf{Finite range, all orders.}
+The integer implementation \mcode{twist\_powers.py 10000}
+finds 1,748 sufficient positive powers through 10,000.
+Among those divisible by five and not by eight, the only
+failures in that range are 5,980 and 6,820. This result uses
+the decision procedure. No pattern beyond that range is
+inferred from the computation.}
+
+\block{What was checked.}
+\mcode{TwistFirst.lean} verifies the two-row ambiguity at
+power one from the formulas, its resolution by a cyclic flag,
+and the equality test on the reduced three-column table.
+The connection to curl parity and the remaining arguments
+in the appendices are written proofs. The separate program
+\mcode{twist\_orbits.py} uses all ordered commuting pairs,
+compares the orbit permutation with group presentation
+counts, and tests (3) over complete periods.
+
+\newpage
+\section{A criterion for every finite list}\label{allqueries}
+There is a simpler test for arbitrary powers. It also handles
+lists that omit power one. Keep the state count $M$ and let
+$S$ be any finite nonempty set of positive powers. Use $L,H$
+from Appendix A, now without requiring $1\in S$.
+
+\begin{theorem}\label{sets}
+The data $M,(\tau_q)_{q\in S}$ determine every row if and
+only if both tests pass.
+\begin{enumerate}
+\item $L>H$.
+\item Among the rows whose group exponents divide $\gcd(S)$,
+no two distinct rows have equal $M$.
+\end{enumerate}
+\end{theorem}
+The second test is finite. By Appendix A one need only check
+dihedral rows against one another and against cyclic groups.
+Their exponents are
+\[
+  e(\cy_p)=p,\qquad e(\di(n,m))=2m\lcm(2,n).
+\]
+Indeed the two kinds of cyclic centralizer in the dihedral row
+have orders $2mn,4m$ and cover the group. The order of the
+twist equals the group exponent. For the nontrivial direction,
+if every state returns at $q$, apply this to $[x,1]$ to see
+$x^q=1$.
+
+\notice{\textbf{Consequences.}
+For a single power $q$, first require $5\mid q$. If $4\nmid q$,
+that suffices. If $8\mid q$, the test fails. In the remaining
+case use the finite exponent test. In particular every odd
+multiple of five works, regardless of its other prime factors.}
+
+For example $S=\{4,40\}$ works although each power fails alone.
+Here $L=1$ and $H=0$. The only dihedral row of exponent dividing
+four is $\di(2,1)$, with 22 states. No eligible cyclic row matches.
+
+\block{Why the tests are necessary.}
+If $L\le H$, the table in Appendix A gives a collision with
+$m=2^L$, even if $1\notin S$. If the second test fails, every
+power on the list fixes every state of each competing row.
+
+\newpage
+\subsection{Removing the common scale}
+Suppose two distinct rows have equal $M$. For cyclic rows call
+the order the scale and for dihedral rows use $m$. Divide both
+scales by their gcd $w$. Call the resulting rows reduced.
+For each $q$ put $g=\gcd(w,q)$ and $t=q/g$. Then
+\[
+  M_{\rm old}=w^2M_{\rm red},\qquad
+  \tau_q^{\rm old}=wg\,\tau_t^{\rm red}.
+\]
+For example $\gcd(q,2wm)=g\gcd(t,2m)$ since $(w/g,t)=1$.
+This coprimality preserves the indicator in (3) too. The
+reduced parameters still obey all the free-action restrictions.
+
+\begin{lemma}\label{pairwise}
+Except for the family (8), equal traces at $q$ require
+every state of both reduced rows to return at $t$.
+The converse holds as well.
+\end{lemma}
+This proves sufficiency in Theorem~\ref{sets}. The family (8)
+is excluded by the first test. Every remaining collision
+would give distinct reduced rows of equal state count whose
+exponents divide each $t$, hence each $q$. They would fail
+the second test. The converse in the lemma is immediate.
+
+\block{Proof of the lemma for a cyclic competitor.}
+The reduced pair has the form $\di(n,1),\cy_r$ with $n$ odd
+and $r^2=2(n^2+7)$, by Appendix C. We have $4\mid r$.
+Put $v=\gcd(2,t)$, $A=\gcd(n,t/v)$, $h=n/A$. Equality reads
+\[
+ v(An+a)=r\gcd(t,r),\qquad
+ a=\begin{cases}7&4\mid t,\\3&4\nmid t.\end{cases}
+\]
+As $v\mid\gcd(t,r)$, we have $r\mid An+a$.
+Multiplying by $h$ gives $r\mid ah-7$ since $r\mid n^2+7$.
+For $a=7$ we have $(r,7)=1$ and $h\le n<r$, hence $h=1$.
+Then $v=2$, $An+a=n^2+7$ and both traces equal $M_{\rm red}$.
+For $a=3$, if $A\ge3$ then $0<|3h-7|\le\max(4,n-7)<r$.
+Thus $A=1$, and $r\mid n+3<2r$ forces $r=n+3$, giving
+$n=5,r=8$. This is precisely the exceptional family.
+
+\newpage
+\subsection{Two dihedral rows}
+Write the reduced rows as $\di(n,s)$ and $\di(n',r)$.
+The scales are coprime. The parameters $n,n'$ have the same
+parity by Appendix A. State equality gives a positive integer
+$J$ with
+\[
+              n^2+7=Jr^2,\qquad n'^2+7=Js^2.
+\]
+Every odd prime dividing $r$ or $s$ is at least 11, by
+reduction modulo $3,5,49$. Also $(n,r)=(n',s)=1$.
+Put $Z=\sqrt J$, $v=\gcd(2,t)$, $Q=t/v$ and
+\[
+ \begin{array}{llll}
+ A=(n,Q),& h=n/A,& c=(r,Q),& a=3+3[2\mid n,\ t\ {\rm odd}]+4[2\mid Q/d],\\
+ B=(n',Q),& h'=n'/B,& d=(s,Q),& b=3+3[2\mid n',\ t\ {\rm odd}]+4[2\mid Q/c].
+ \end{array}
+\]
+Here the brackets with a comma require both conditions.
+Formula (3) reduces equality of traces to
+\[
+  sd(An+a)=rc(Bn'+b).
+\]
+In particular $rc\mid An+a$ and $sd\mid Bn'+b$.
+As $rc\mid n^2+7$, multiplication by $h$ yields
+\[
+ rc\mid ah-7,\qquad rc\mid 7A^2+a^2.                          \tag{9}
+\]
+The second relation follows as in Appendix C. The analogous
+relations hold for $sd,h',B,b$.
+
+\block{An exceptional factor.}
+Suppose first $ah=7$, so $a=7,h=1$, $Q$ even and $Q/d$ even.
+The trace fraction of this row is $d/s$. If $bh'=7$ too it
+equals $c/r$, forcing $s=d$ and $r=c$ by coprimality.
+This is full return in both rows.
+
+Otherwise set $l=s/d$ and $k=r/c$. We have
+\[
+      \frac{k}{l}=\frac{Bn'+b}{n'^2+7}<1,\qquad
+      kh'-l=\frac{l(bh'-7)}{n'^2+7}.                          \tag{10}
+\]
+Since $Q/d$ is even, $l$ is odd. Thus $l\ge11$, and
+$l^2\mid n'^2+7$. The right side in (10) has absolute value
+strictly less than $7/B$.
+
+\newpage
+If $b=7$, (9) on the second side implies $l\mid h'-1$.
+Since $h'>1$, the positive difference $kh'-l<7$ in (10)
+forces $k=1,h'=l+1$. Substitution yields
+$B^2(l+1)=7(l-1)$, impossible for $l\ge11$ since
+$4<7(l-1)/(l+1)<9$.
+If $b=3$, then $Q/c$ is odd so $r$ is even and $n'$ is odd.
+Now $l\mid 3h'-7$ implies $h'\ge3$ and $0<kh'-l<3/B$.
+Thus $B$ is odd and below three. But $B=1$ gives
+$l\mid7B^2+9=16$, impossible. These are all cases for even $Q$.
+We may therefore assume $ah\ne7$ and $bh'\ne7$.
+
+\subsection{Bounding the two remaining parameters}
+Set $\delta=g_{A,a}(n)-A$ with $g_{A,a}$ as in Appendix B,
+and define $\delta'$ analogously for $B,b,n'$. The equality
+of traces gives
+\[
+  H_0=dA-cB=c\delta'-d\delta .
+\]
+If $H_0=0$, coprimality forces $c=d=1$ since $(r,A)=(s,B)=1$.
+Then $A=B$. The offsets agree too. For odd $Q$ this uses
+the common parity of the two parameters, and for even $Q$
+both offsets are seven. Injectivity on a line of the table
+in Appendix B now gives identical rows.
+
+After exchange let $H_0>0$. The inequalities of Appendix B
+and (9) imply
+\[
+ H_0 < \frac{bc}{sZ}+\frac{d}{2rZ},
+ \qquad Ac<k_a Z,\quad Bd<k_b Z,
+ \quad (k_3,k_6,k_7)=(4,6,1).                               \tag{11}
+\]
+Indeed $rc\le |ah-7|\le k_a h$ for $a=3,6$.
+For $a=7$, $(rc,7)=1$ gives $rc\mid h-1$ and $h>1$.
+Use $n<rZ$ afterwards. When $a\ge6$, or $a=3,h\ge2$,
+we have $\delta>0$ and the second summand in (11) can be
+omitted. This follows by squaring $g_{A,a}(n)>A$.
+
+\newpage
+\subsection{Excluding positive differences by hand}
+We use the following small check. For odd $1\le A\le17$,
+none of $7A^2+9,7A^2+36,A^2+7$ is divisible by the square of
+a prime at least 11. Removing factors of $2,3,5,7$ leaves
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+$A$ & 1&3&5&7&9&11&13&15&17\\
+\midrule
+$7A^2+9$&1&1&23&11&1&107&149&11&127\\
+$7A^2+36$&43&11&211&379&67&883&1219&179&2059\\
+$A^2+7$&1&1&1&1&11&1&11&29&37\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $1219=23\cdot53$ and $2059=29\cdot71$.
+By $c^2\mid rc$ and (9), if $A$ is in this table and $c$
+is odd, then $c=1$.
+
+\block{Odd $Q$.}
+All four of $A,B,c,d$ are odd, so $H_0\ge2$. If $a=b=6$,
+then $H_0<36/(As)$ by (11). This gives $A<18$, hence $c=1$,
+and $H_0<6/(sZ)\le6/\sqrt{11}<2$. If $a=b=3$ then
+\[
+ H_0<12/(As)+2/(Br).
+\]
+For $c>1$ we have $r\ge11$, so $A<7$, again forcing $c=1$.
+For $c=d=1$ (11) now gives $H_0<3.5/\sqrt{11}<2$. For $c=1$
+and $d>1$, $s\ge11$ and $121\le d^2\le7B^2+9$ give $B\ge5$
+since $B$ is odd. Thus $H_0<3/11+2/5<2$.
+
+\block{Even $Q$, both scales odd.}
+Here $a=b=7$ and $H_0$ is even since $A,B$ have the same
+parity. Therefore $2\le H_0<7/(As)$, so $A\le3$ and
+$c^2\mid A^2+7\le16$ with $c$ odd. Hence $c=1$. The case
+$n'=2$ would give $B=2,h'=1$, already treated. Thus
+$H_0<7/(sZ)\le7/4$, impossible.
+
+\newpage
+\block{Even $Q$, even $r$.}
+Here $s$ is odd, $c$ is even, $a=7$ and $A,B$ are odd since
+$n,n'$ are odd. By (11), $1\le H_0<b/(As)$, giving $s=1$ as
+its odd prime factors are at least 11. Then
+$cB<A<b\le7$. It follows that $A=3$ or 5, $b=7$ and $B=1$.
+Now $rc\mid A^2+7$, a power of two. Since $Q/c$ is even
+we have $r=c$. The inequalities $0<A-c<7/A$ leave just
+$(A,r)=(3,2),(5,4)$.
+But
+\[
+           (n-rn')(n+rn')=7(r^2-1).
+\]
+The positive factor pairs of 21 and 105 give only
+$(n,n')=(11,5)$ for $r=2$ and $(53,13)$ for $r=4$ with
+both parameters odd and at least three. Neither has $A\mid n$.
+
+\block{Even $Q$, even $s$.}
+Here $c$ is odd, $d$ is even, $b=7$, $a=3$ or 7, and
+$A,B,n,n'$ are odd. Now $H_0$ is odd and
+\[
+                 H_0<28/(As)+1/(2Br).
+\]
+If $c>1$ then $r\ge11$ and $s\ge2$ give $A<15$, again
+forcing $c=1$ by the table. With $c=1$ we have
+\[
+       H_0 <7/(sZ)+1/(2Br)\le7/4+1/2.
+\]
+Hence $H_0=1$, so $B=dA-1$. If $r>1$ then $r\ge11$,
+giving $1<7/\sqrt{n'^2+7}+1/22$ and $n'\le5$.
+Then $A=(B+1)/d\le3$ and $r$ divides one of
+$16,72,56,112$ by (9), impossible.
+
+Finally $r=1$ gives $Z=\sqrt{n^2+7}\ge4$. Now
+$1<7/8+1/(2B)$ so $B<4$ and $A=(B+1)/d\le2$. Thus $A=1$
+and $h=n\ge3$, giving $\delta>0$ and
+$H_0<7/8$. This last contradiction proves
+Lemma~\ref{pairwise} and Theorem~\ref{sets}.\hfill$\square$
+
+\newpage
+\subsection{Cross-checks of the list criterion}
+\block{An alternative finite reduction.}
+For the case $H_0>0$ a different test avoids the parity split.
+By (11),
+\[
+       1\le H_0<49/(As)+7/(2Br).
+\]
+Thus $As\le98$ or $Br\le7$. In the first case
+$B<dA/c\le sA\le98$. In the second the bounds in Appendix B
+give $A<r(B+11/6)+1/6\le20$. Hence $A,B\le98$ in either
+case. Enumerate the tuples $(A,a,r,c)$ with
+\[
+ a\in\{3,6,7\},\quad (r,A)=1,\quad 7\nmid r,\quad
+         c\mid r,\quad rc\mid7A^2+a^2,
+\]
+and the analogous tuples for the other side. Apply the
+quadratic from Appendix C with $R=rc$, $S=sd$. The leading
+terms differ since $dA>cB$. With the coprimalities
+$(r,s)=(A,s)=(B,r)=1$, there are 243,192 quadratic checks.
+After testing the integer parameters and $A\mid n$, $B\mid n'$,
+the only candidate left in \mcode{twist\_universal.py} is
+\[
+ (11,3,2,2),\quad(5,6,1,1),\qquad n=11,\quad n'=5 .
+\]
+It requires offset six at odd $n'$, which cannot occur.
+
+\block{Trying to break the theorem.}
+The separate \mcode{twist\_periods.py} groups the rows through
+order one million by state count. For all 109,852 distinct
+equal-count pairs it compares the trace formula to the pair
+criterion on all divisors of the lcm of the orders and five.
+These suffice because both answers depend only on the gcd
+of the power with that common multiple. For the reduced test
+use $e\mid q/\gcd(q,w)$, equivalently
+$\prod_{p\mid e} p^{\nu_p(w)+\nu_p(e)}\mid q$. This divisor
+of $we$ divides the original order.
+There were 10,656,413 comparisons and no discrepancy.
+
+\newpage
+\subsection{How often can the single test fail?}
+The exponent test in \mcode{twist\_rule.py} needs only the
+divisors of the requested power. When $4\mid q$ take each
+$m\mid q/4$, then each $n\mid q/(2m)$ with $n\ge2$ and
+$(n,m)=1$. Record the dihedral state counts, testing for a
+repeat or for a square with square root dividing $q$.
+The quadratic method and this rule give the same classification
+of powers through 10,000.
+
+\notice{Through one million there are 174,834 sufficient positive
+powers. Of the 175,000 multiples of five not divisible by eight,
+166 fail. Within this range the failures in that subset are
+the odd multiples of the seven powers in the table.}
+
+\begin{center}
+\begin{tabular}{@{}rllrr@{}}
+\toprule
+Power & First row & Second row & \multicolumn{2}{c}{Exponents}\\
+\midrule
+5,980 & $\cy_{92}$ & $\di(65,1)$ & 92 &260\\
+6,820 & $\cy_{44}$ & $\di(31,1)$ &44&124\\
+125,860 & $\di(217,1)$ & $\di(7,29)$ &868&812\\
+206,980 & $\di(262,1)$ & $\di(2,79)$ &524&316\\
+363,860 & $\di(1610,1)$ & $\di(14,113)$ &3220&3164\\
+507,860 & $\di(379,1)$ & $\di(5,67)$ &1516&1340\\
+881,980 & $\di(211,1)$ & $\di(19,11)$ &844&836\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\block{A failed explanation.}
+The first two examples suggested looking only for cyclic
+competitors. At 125,860 the two noncyclic rows have the
+same 94,192 states and return all of them. Their fifth counts
+are 220 and 290. The script \mcode{twist\_extra\_pair.py}
+constructs both groups to confirm this directly.
+
+\block{Scope.}
+The list criterion is a written proof. The finite checks test
+it in both directions, by bounding the power or by bounding the
+groups. The seven powers above describe a finite range only.
+Appendix E studies the full sequence and proves that
+no finite list of such obstructions can suffice.
+
+\newpage
+\section{How frequently one count suffices}\label{frequency}
+Call a positive power $q$ sufficient if $(M,\tau_q)$ identifies
+all rows. This always includes the state count. We study the
+order of the powers, independently of any distribution on groups.
+
+\begin{theorem}\label{density}
+The sufficient powers have a natural density $\rho$. It is
+computable to arbitrary precision. With the finite calculation
+below,
+\[
+         0.1748338680<\rho<0.1748338682.
+\]
+No eventual period describes sufficiency. In the progression
+$20,60,100,\ldots$ about $99.335\%$ of entries suffice. Runs of
+failures there have unbounded length, whereas the longest run
+of successes has exactly $298$ entries.
+\end{theorem}
+
+\block{Which powers need attention?}
+By Theorem~\ref{sets}, the multiples of five not divisible by
+four all suffice, giving density $3/20$. The only remaining
+possibilities are
+\[
+                    q=20t,\qquad t\ \text{positive and odd}.
+\]
+They have density $1/40$. Within this progression a failure
+requires equal state counts and both exponents dividing $q$.
+For each pair remove the common scale as in Appendix D.
+The reduced exponents divide the original ones. Conversely
+each reduced pair with exponents dividing $q$ witnesses failure.
+
+\block{The two kinds of reduced pair.}
+For a cyclic competitor the pair is $\cy_{4y},\di(n,1)$,
+where $n\ge2$, $n,y$ are odd and $n^2+7=8y^2$. Otherwise it is
+$\di(n,s),\di(x,r)$ with
+\[
+ 2\le n<x,\quad (s,r)=1,\quad
+ n^2+7=Jr^2,\quad x^2+7=Js^2.                              \tag{12}
+\]
+Here $J$ is a positive integer. Both scales are odd, $s>r$,
+and $n,x$ have the same parity. Keep the free-action restrictions
+and require that neither $n$ nor $x$ be divisible by four. All these conditions follow from Appendix D and $8\nmid q$.
+
+For either pair put $h=\lcm(5,e_1,e_2)$ with $e_i$ the two
+group exponents. Then $\val(h)=2$. The failures are exactly
+the union of the odd multiples of these $h$ within the
+progression.
+
+\newpage
+\subsection{Runs and the lack of a period}
+\block{Infinitely many coprime obstructions after dividing by 20.}
+Fix any modulus $P\ge1$. Start at $(n,y)=(1,1)$ and iterate
+\[
+       \binom{n}{y}\longmapsto
+       \begin{pmatrix}17&48\\6&17\end{pmatrix}\binom{n}{y}.
+\]
+The map preserves $n^2-8y^2=-7$, keeps both entries odd
+and has determinant one. It is invertible modulo $P$. Thus
+arbitrarily late iterates return to $(1,1)$ modulo $P$.
+The seed has $n=1$ and is excluded. Every later iterate gives
+a legal cyclic competitor and a failing power $q=20ny$.
+
+Consequently one can successively choose failing multipliers
+$t_i= n_i y_i>1$ coprime to the product of their predecessors.
+Every odd multiple of a failing multiplier still fails. There
+can be no finite list of failing multipliers generating all
+failures by odd multiples. For any $k$, solve
+\[
+              t\equiv-2i\pmod {t_i}\quad(0\le i<k),
+              \qquad t\equiv1\pmod2
+\]
+by the Chinese remainder theorem. Taking $t$ positive gives
+$k$ successive failures at $20(t+2i)$.
+
+\block{No eventual period.}
+For each prime $p>5$ and $j\ge1$, the power $20p^j$ suffices.
+Indeed a cyclic competitor would give coprime $n>y>1$ both
+dividing $5p^j$. Their coprimality follows from $n^2+7=8y^2$.
+One would have to equal five. But $n=5$ gives even $y$,
+and $y=5$ gives $n^2=193$. For (12) both $s,r$ divide
+$5p^j$ and neither is divisible by five. Hence $r=1$ and
+$s$ is a positive power of $p$. Then $x\mid 10p^j$ and
+$(x,s)=1$ by (12), giving $x\le10$. This contradicts
+$x^2+7\ge11s^2$. Now choose $p$ coprime to $P$. Infinitely
+many $p^j$ equal one modulo $P$. Both outcomes therefore
+occur arbitrarily late in the residue class $20\bmod P$.
+
+\block{The sharp run.}
+The bad power $5,980=20\cdot299$ recurs every 299 slots in
+the progression. From $89,740$ through $101,620$ in steps of
+40 there are 298 successes. The adjacent failures are
+$15\cdot5,980$ and $17\cdot5,980$. The finite check on page 29
+certifies this example.
+
+\begin{center}
+\begin{tikzpicture}[x=.486cm,y=.276cm]
+\foreach \j in {0,...,9}{
+  \foreach \i in {0,...,29}{
+    \pgfmathtruncatemacro{\idx}{30*\j+\i}
+    \ifnum\idx=0
+       \fill[rust] (\i,-\j) circle[radius=2.95pt];
+    \else\ifnum\idx=299
+       \fill[rust] (\i,-\j) circle[radius=2.95pt];
+    \else
+       \fill[accent,rounded corners=.6pt]
+        (\i-.4,-\j-.31) rectangle (\i+.4,-\j+.31);
+    \fi\fi
+  }
+}
+\node[anchor=west,rust,font=\sffamily\footnotesize\bfseries]
+   at (-.5,1.44){89,700 \quad failure};
+\node[anchor=east,rust,font=\sffamily\footnotesize\bfseries]
+   at (29.5,-10.6){101,660 \quad failure};
+\end{tikzpicture}
+\end{center}
+\captionline{A window of 300 trials. Read across each row and
+advance by 40 per entry. Only the endpoints fail. The program
+\mcode{twist\_runs.py} also constructs and checks 15 consecutive
+failures using explicit pairs.}
+
+\newpage
+\subsection{A spacing estimate}
+\begin{lemma}
+For fixed smaller parameter $n$ in (12), successive possible
+values of $x$ more than double. The same spacing holds among the
+parameters $n$ for the cyclic competitors.
+\end{lemma}
+\begin{proof}
+In each list, two values $a<b$ have equal parity and
+$(a^2+7)(b^2+7)$ is a square. In (12) this holds even when
+$J$ varies, since each ratio to $n^2+7$ is a rational square.
+A rational square root of an integer is integral. Therefore
+\[
+       W=\sqrt{(a^2+7)(b^2+7)}-ab
+\]
+is an odd integer. It exceeds seven by comparison of squares,
+so $W\ge9$. By the arithmetic-geometric mean inequality
+applied to $1+7/a^2$ and $1+7/b^2$,
+\[
+         W\le\frac72\left(\frac ba+\frac ab\right).
+\]
+If $b\le2a$ this is at most $35/4<9$.
+\end{proof}
+
+\block{Controlling the contribution of a pair.}
+A fixed $n,x$ determines the reduced $r,s$ uniquely by (12).
+Write $g=(n,x)$ and $\Delta=rx-sn$. Then
+\[
+ (rx-sn)(rx+sn)=7(s^2-r^2),\qquad
+ 2\le\Delta<\frac{7s}{2n},\qquad g\mid\Delta .
+\]
+Indeed $\Delta$ is positive and even by the parity conditions.
+In particular $s>4n/7$. Since $(n,r)=(x,s)=1$ by (12),
+$(sn,rx)=g$. The exponents are multiples of $2sn$ and $2rx$.
+It follows that
+\[
+ h\ \ge\ \frac{2rsnx}{g}
+     \ >\ \frac47 rn^2x,\qquad
+ h>2ns^2,\qquad rx>sn>\frac47n^2.                         \tag{13}
+\]
+Here the middle bound uses $g\le n$. The odd multiples of $h$
+have density $1/(2h)$. We may bound this above by any of
+\[
+    \frac{7}{8n^2x},\qquad \frac{49}{32n^4},\qquad
+    \frac{n^2+7}{4nx^2}.                                    \tag{14}
+\]
+For the last inequality use $s^2\ge(x^2+7)/(n^2+7)$.
+
+\newpage
+\subsection{Bounding everything outside a finite range}
+Fix $A=2^K$ with $K\ge2$ and $2\le C\le A\le B$. Include the
+cyclic competitors with $n\le B$ and the pairs (12) with
+$n\le A$, $x\le B$. The sum of $1/(2h)$ over all omitted pairs
+is bounded by
+\[
+   T=\frac{2}{3B^2}
+     +\frac{2(K+2)}{3A^3}
+     +\frac{C(C+8)}{6B^2}+\frac{7}{4CB}.                     \tag{15}
+\]
+Here are the three parts of this bound.
+
+\block{Cyclic competitors with $n>B$.}
+Their coprime parameters give $h\ge4ny>n^2$. The spacing lemma
+bounds the sum of $1/(2n^2)$ by $2/(3B^2)$.
+
+\block{Pairs (12) with $n>A$.}
+For each $n$ there are at most $\log_2 n$ values $n<x\le n^2$
+by the spacing lemma, also applied to $n$ itself. The second
+bound in (14) applies to each. The geometric tail for $x>n^2$
+contributes at most $7/(4n^4)$ by the first bound. Hence this
+part contributes at most
+\[
+ \sum_{n>A}\frac{2(\log_2 n+1)}{n^4}
+ \ \le\ \int_A^\infty\frac{2(\log_2 u+1)}{u^4}\,du
+ \ <\ \frac{2(K+2)}{3A^3}.
+\]
+The integrand decreases on this range and $1/(3\log 2)<1$,
+with natural logarithm in the last expression.
+
+\block{Pairs (12) with $n\le A$, $x>B$.}
+For $n\le C$ use the third bound in (14) and sum the geometric
+series to get $(n^2+7)/(3nB^2)$ per $n$. Sum using $7/n\le7/2$.
+For $n>C$ use the first bound, giving $7/(4n^2 B)$ per $n$.
+These give the last two terms of (15).
+
+\block{Why a density exists.}
+A finite union here is periodic. The fraction up to any $X$ of
+powers covered by omitted sets is at most $\sum 1/h\le2T$,
+since there are at most $X/h$ multiples of $h$. This uniform
+bound tends to zero as the cutoffs increase together. Hence the
+natural density exists. Passing first to larger finite unions
+and then to the limit improves the density error to $T$ by
+finite subadditivity. This also gives arbitrary precision.
+
+\newpage
+\subsection{An integer certificate for the numerical interval}
+Use $A=2^{15}$, $B=2^{26}$ and $C=512$ so $T<6.12\cdot10^{-11}$.
+The program \mcode{twist\_direct.cpp} enumerates $n$ for
+cyclic competitors by testing $2(n^2+7)$ for a square. For
+(12), try all eligible $n$ and odd $r$ with $r^2\mid n^2+7$.
+Then try every odd $s>r$ with $Js^2\le B^2+7$. Test $Js^2-7$
+for a square and check all restrictions. Both square-root
+roundings are corrected with integer comparisons.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Dihedral scale trials & 433,229,274\\
+Cyclic against dihedral & 9 pairs\\
+Dihedral against dihedral & 151 pairs\\
+Distinct $h$ surviving removal of multiples & 112\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\block{Accounting for overlaps.}
+Remove duplicate bases $h$ and any divisible by a smaller one.
+Take the first twelve in increasing order. Use inclusion-exclusion
+on them. For each later $h$ count its odd multiples outside the
+first twelve by the same expansion. Each intersection has
+density $1/(2\lcm(h_1,\ldots,h_j))$ since the 2-parts agree.
+Adding the later contributions overcounts by at most the sum
+of their pairwise intersection densities. This is below
+$7.62\cdot10^{-14}$. The exact rational calculation in
+\mcode{twist\_density\_check.py} bounds the density $D$ of the
+finite union of failures by
+\[
+ 0.000166131880416\ \le D\le\ 0.000166131880493.
+\]
+Since $7/40-D-T\le\rho\le7/40-D$, this gives the stated
+interval. Within the progression the proportion is
+$40(\rho-3/20)$.
+
+\notice{The numerical interval and the exhibited run of length
+298 use finite computations. Existence of a density, the tail
+bound, the failure of periodicity and the two bounds on run
+lengths have direct proofs. All use Appendix D.}
+
+\newpage
+\subsection{A second route to the finite calculation}
+The Python program \mcode{twist\_density.py} uses a different
+search. For cyclic competitors, write $z=2y$. All positive
+solutions of $n^2-2z^2=-7$ come from $(1,2)$ or $(5,4)$
+by iterating $(n,z)\mapsto(3n+4z,2n+3z)$. For $n\ge8$ the
+inverse gives positive entries with a smaller first entry.
+The smaller seeds follow by direct inspection. Retain $n\ge2$
+and $z\equiv2\bmod4$.
+
+For (12) fix $n$ and take the largest odd $u$ with
+$u^2\mid n^2+7$. Set $J_0=(n^2+7)/u^2$. Then $r\mid u$,
+so $v=us/r$ is an odd integer with $x^2+7=J_0v^2$. Write
+\[
+       k=ux-vn,\qquad w=J_0uv-nx.
+\]
+The same determinant identity as before, and $v/u<x/n$, give
+\[
+     0<k<\frac{7v}{2n}<\frac{7uB}{2n^2}.
+\]
+Try these even integers $k$. The identity $w^2=49+J_0 k^2$
+determines $w>0$ whenever the right side is a square. Now
+\[
+       x=(nw+J_0uk)/7,\qquad v=(uw+nk)/7.
+\]
+Test integrality, parity and the bounds. Reduce $v/u=s/r$
+and test the two free-action conditions. This search checks
+66,141,246 even integers including possible upper endpoints
+and gives exactly the same 160 pairs.
+
+\block{Counting each failure at its first occurrence.}
+For a base $b$ in increasing order, its odd multiple $bt$
+was already counted at an earlier $a$ precisely when
+$a/\gcd(a,b)$ divides $t$. Remove redundant factors and
+apply inclusion-exclusion to the smallest twelve remaining,
+or all if fewer. Bound the total effect of the others by the
+sum of their reciprocals. Multiply these bounds for the free
+fraction by $1/(2b)$ and sum. This separate calculation gives
+\[
+       0.00016613188042\le D\le0.00016613188045 .
+\]
+The two intervals agree within their stated errors. Neither
+calculation assumes a distribution on the spherical groups.
+\hfill$\square$
+
+\newpage
+\subsection{A finite test for any word}\label{wordtest}
+In the progression $q=20t$, $t=1,3,5,\ldots$, write a one
+for success and a zero for failure. Set
+\[
+        \mathcal B=\{h/20:h\text{ comes from a reduced pair}\}.
+\]
+These are odd integers greater than one, with
+$\sum_{b\in\mathcal B}1/b<\infty$ by (15). A multiplier $t$
+gives a one exactly when it is $\mathcal B$-free, meaning that
+no $b\in\mathcal B$ divides it.
+
+\block{Known framework.}
+For recurrence and the ability to change ones to zeros, compare
+Bartnicka, Kasjan, Ku\l aga-Przymus and Lema\'nczyk,
+\emph{B-free sets and dynamics}, \arx{1509.08010}, Theorem D
+and Corollary 1.12. See also their discussion of entropy, and
+Dymek, Kasjan and Ku\l aga-Przymus, \arx{2506.10218}, Section 1,
+for sets of multiples. We give direct arguments on the odd
+progression. General hereditary and entropy phenomena in this
+literature predate the present application.
+
+Take a proposed binary word of length $k\ge1$. Let $F$ be its
+positions with a one, indexed from zero. Form
+\[
+ U=\prod_{\substack{p\le k\\p\ {\rm odd\ prime}}}p^{e_p},
+ \qquad e_p=\min\{e\ge1:p^e\ge k\},
+\]
+with the empty product equal to one.
+
+\begin{theorem}\label{testword}
+The word occurs if and only if some $a\bmod U$ satisfies
+\[
+      \text{the single power }20\gcd(a+2j,U)
+       \text{ suffices for every }j\in F.                     \tag{16}
+\]
+Each word that occurs has positive natural density of starting
+positions. Any subset of its ones can be changed to zeros.
+\end{theorem}
+The condition applies Theorem~\ref{sets} to each power
+separately. Its cost can be large. For necessity use the starting
+multiplier as $a$. A divisor of the gcd also divides the actual
+multiplier at position $j$. The last assertion of the theorem
+follows since deleting a requirement in (16) preserves feasibility.
+For sufficiency we have to arrange every requested zero.
+
+\newpage
+\block{Proof of sufficiency and recurrence.}
+The density of any word exists by periodic truncation. Indeed
+for finitely many shifts, discrepancies between a finite
+truncation and the actual sequence can only come from omitted
+divisors at one of the shifts. Up to $X$ the total number is
+at most $k(X+2k)\sum_{b>N}1/b$, where all sums over $b$ use
+$\mathcal B$. The same argument allows passage to the limit
+inside any fixed arithmetic progression.
+
+Choose $N\ge2k$ so large that
+\[
+                     kU\sum_{b>N}1/b<1/2 .
+\]
+Start with $t$ odd and $t\equiv a\bmod U$. For each odd prime
+$p\le k$, at most one $j\in F$ has $p^{e_p}\mid a+2j$ since
+$p^{e_p}\ge k$. Lift the residue modulo $p^{e_p+1}$ so that no
+$t+2j$ with $j\in F$ is divisible by $p^{e_p+1}$. For every
+prime $k<p\le N$ other than two, choose a residue avoiding all
+$-2j$ for $j\in F$. There are fewer than $p$ such positions.
+
+For each requested zero at $i$, choose a failing odd multiplier
+$t_i'$ coprime to $N!$ and to its predecessors, using page 31.
+Impose $t\equiv -2i\bmod t_i'$. The Chinese remainder theorem
+gives one arithmetic progression, of modulus $V$, satisfying
+these conditions and the preceding prime-power choices.
+Every requested zero holds.
+
+For $j\in F$ suppose $b\mid t+2j$. For a zero position $i$,
+$(b,t_i')\mid 2(j-i)$. Thus $(b,t_i')=1$ by the choice of
+$t_i'$. The prime-power choices now give $(b,V)\mid U$.
+If $b\le N$, all its prime factors are at most $N$ and the
+choices force $b\mid U$, contradicting (16). Only $b>N$
+remain. For each, the fraction lost inside the progression
+to the congruence at $j$ is either zero or $(b,V)/b\le U/b$.
+Sum first over a finite range, then pass to the limit with $V$
+fixed. The total loss is less than $1/2$. This proves the
+theorem.\hfill$\square$
+
+\notice{The modulus $U$ depends only on word length. In
+particular, knowing how to test each single power lets us
+decide any finite pattern. This does not require an upper
+bound on where the pattern first occurs.}
+
+\newpage
+\subsection{The first forbidden patterns}
+\begin{cor}\label{383}
+For $1\le k\le383$ a word occurs exactly when some residue
+class modulo 299 contains no one among its positions.
+The rule first fails at $k=384$.
+\end{cor}
+\begin{proof}
+Necessity holds at every length. The odd multiples of
+$5,980=20\cdot299$ force a zero every 299 steps. For sufficiency
+use a window centered at
+\[
+                       q_*=20\cdot299\cdot341=2,039,180.
+\]
+Among $q_*+40j$ for $-340\le j\le340$, the only failures are
+$j=-299,0,299$. This finite assertion is checked by
+\mcode{twist\_patterns.py} in two ways detailed below.
+
+At length 383, designate a class with no required one.
+Place the center at the unique position of that class in
+$42,\ldots,340$. The window fits on both sides since
+$382-42=340$. Its zeros are precisely the designated class.
+Change any further positions to zeros by Theorem~\ref{testword}.
+Shorter words extend by zeros. At length 384 put zeros only at
+42 and 341. This passes the rule, but the odd multiples of
+$6,820$ force a zero every 341 steps. A forced zero at 42
+would also force 383, and one at 341 would also force 0.
+\end{proof}
+
+\block{Counting the words.}
+Let $N_k$ denote the number of distinct words. Then
+\[
+ N_k=
+ \begin{cases}
+   2^k & 1\le k\le298,\\
+   2^k-3^{k-299} & 299\le k\le383.
+ \end{cases}
+\]
+Indeed a forbidden word has a one in each class. Each of the
+$k-299$ doubled classes then has three choices, and each other
+class has one. In particular only the all-ones word is absent
+at length 299.
+
+\block{Checking the window.}
+Run the divisor test for each entry, or use the direct list on
+page 34. Every relevant $h$ is below $2,100,000$. A missing
+cyclic pair would give $h>B^2$. For (12), $n>A$ gives
+$h>32n^3/49$ by (13). For $n\le A$, $x>B$, we have
+$h>2nB^2/(n^2+7)\ge B^2/(2A)$ by (14). Each exceeds the
+window. Both computations give exactly the three positions.
+
+\newpage
+\subsection{How many bits does a pattern carry?}
+Use the binary sequence indexed by $t=1,3,5,\ldots$.
+Let $W_k$ be a word of length $k$ sampled by choosing its
+start uniformly among the first $R$ positions, then letting
+$R\to\infty$. The limiting distribution exists by the proof of
+Theorem~\ref{testword}. Set $\delta=40(\rho-3/20)$, the
+density of successes in this progression.
+
+\begin{cor}
+With all entropies in bits, the growth rate of the number of
+possible words and the Shannon entropy rate are respectively
+\[
+       \lim_{k\to\infty}\frac{\log_2 N_k}{k}=\delta,
+       \qquad
+       \lim_{k\to\infty}\frac{H(W_k)}{k}=0.
+\]
+\end{cor}
+\begin{proof}
+The first $k$ slots contain $\delta k+o(k)$ ones. Each subset
+may be kept independently by Theorem~\ref{testword}, proving the
+lower bound on word growth.
+
+For the upper bound use only $b\in\mathcal B$ with $b\le J$.
+This produces a periodic sequence with period $P$ and density
+of ones $\delta_J\to\delta$. The actual sequence can only lose
+ones relative to this approximation. For each of $P$ possible
+starting phases the periodic mask contains at most
+$\delta_J k+P$ ones. Thus $N_k\le P\,2^{\delta_J k+P}$.
+Take $k\to\infty$ first and then $J\to\infty$.
+
+For Shannon entropy, specify the phase and the binary word of
+discrepancies. Each slot has limiting discrepancy probability
+$\epsilon_J=\delta_J-\delta$. The joint law with the phase
+exists by the same truncation on progressions. Entropy
+subadditivity gives
+\[
+         H(W_k)\le\log_2 P + k h_2(\epsilon_J),
+\]
+where $h_2$ is binary entropy. Again pass to the two limits.
+\end{proof}
+
+\notice{\textbf{Interpretation.}
+There are about $0.99335$ bits per slot in a worst-case
+fixed-length description of a long word. A uniformly sampled
+starting position gives much less uncertainty per slot in the
+limit. The two conclusions concern the success pattern of the
+test. Neither estimates the information needed to reconstruct
+the manifold from an instrument reading.}
+
+\newpage
+\small
+\begin{thebibliography}{10}
+\setlength\itemsep{4pt}
+\bibitem{fq} D. S. Freed and F. Quinn,
+\emph{Chern--Simons Theory with Finite Gauge Group},
+\arx{hep-th/9111004}.
+\bibitem{chen} H. Chen, \emph{Applying TQFT to count regular
+coverings of Seifert 3-manifolds}, \arx{1110.0186}, and
+\emph{The Dijkgraaf--Witten invariants of Seifert 3-manifolds
+with orientable bases}, \arx{1307.0364}.
+\bibitem{cgr} A. Coste, T. Gannon and P. Ruelle,
+\emph{Finite Group Modular Data}, \arx{hep-th/0001158}.
+\bibitem{ff} J. Fjelstad and J. Fuchs,
+\emph{Mapping class group representations from Drinfeld doubles
+of finite groups}, \arx{1506.03263}.
+\bibitem{cz} R. Coquereaux and J.-B. Zuber,
+\emph{Drinfeld Doubles for Finite Subgroups of $\mathrm{SU}(2)$
+and $\mathrm{SU}(3)$ Lie Groups}, SIGMA \textbf{9} (2013), 039,
+\arx{1212.4879}, especially Section 4.1.
+\bibitem{kpp} D. Kaur, S. K. Prajapati and A. Prasad,
+\emph{Simultaneous Conjugacy Classes as Combinatorial Invariants
+of Finite Groups}, \arx{1905.07957}.
+\bibitem{ls} V. E. Levit and R. Shwartz, \emph{Higher
+Commutativity in Finite Groups. Rigidity, Extremal Bounds, and
+Heisenberg-Type Families}, \arx{2605.17171}.
+\scottbib
+\bibitem{mecchia} M. Mecchia and A. Seppi, \emph{Isometry groups
+and mapping class groups of spherical 3-orbifolds},
+\arx{1607.06281}.
+\bibitem{bar} C. B\"ar, \emph{The curl operator on odd-dimensional
+manifolds}, \arx{1702.02044}, Theorems 5.2 and 5.5.
+\atbib
+\end{thebibliography}
+\block{Scope and disclosure.}
+This draft is part of Michael Jorgensen's research project.
+OpenAI's ChatGPT and Codex assisted with conjectures, proofs,
+computations, formalization and writing. Its starting point
+included work on group tensors inspired by \cite{at}. The
+fifth-trace result uses group theory directly. Independent
+checks of the mathematical arguments and prior art are welcome.
+
+\block{Direct check.}
+The script \mcode{twist\_orbits.py} starts with explicit
+groups, including the determinant-one matrices over
+$\mathbb F_5$. See \mcode{twist\_tables.py} for the seven
+cycle counts on page two. The script \mcode{twist\_checks.py} checks the
+exceptional pairs up to group order 20,000 independently
+of the quadratic decision procedure.
+\end{document}
